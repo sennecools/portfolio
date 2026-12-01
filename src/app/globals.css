@@ -916,6 +916,8 @@ form:has([aria-busy='true']) .input{opacity:.6}
 .work__more{margin-top:var(--sec-s)}
 .about,.contact{padding-block:var(--sec)}
 .pcover-wrap{padding-bottom:var(--sec-s)}
+/* Without an image block the header is the last thing on the paper band: give it the same room underneath */
+.band-paper>.phead:last-child{padding-bottom:var(--sec-s)}
 .pbody{padding-top:var(--sec-s)}
 .pnav{margin-top:var(--sec-s)}
 .pend{height:var(--sec-s)}
@@ -993,3 +995,15 @@ form:has([aria-busy='true']) .input{opacity:.6}
   .pmeta{animation:up var(--in-text) var(--ease-out) calc(380ms*var(--k)) backwards}
   .pshow__meta,.pshow__thumbs{animation:fade var(--in-text-s) var(--ease-out) calc(600ms*var(--k)) backwards}
 }
+
+/* --- CV dialog: the PDF over the page, so the visitor never leaves the site --- */
+.cvd{position:fixed;inset:0;margin:auto;width:min(900px,calc(100vw - 48px));height:min(1200px,calc(100dvh - 48px));padding:0;border:1px solid var(--line);background:var(--paper);color:var(--white);display:none;flex-direction:column;overflow:hidden}
+.cvd[open]{display:flex;animation:fade var(--t-mid) var(--ease-out)}
+.cvd::backdrop{background:rgb(8 7 6/.78);backdrop-filter:blur(3px)}
+.cvd__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.cvd__title{color:var(--muted)}
+.cvd__actions{display:flex;align-items:center;gap:20px}
+.cvd__close{display:grid;place-items:center;width:36px;height:36px;border:0;background:none;color:var(--white);cursor:pointer;transition:color var(--t-fast) var(--ease)}
+.cvd__close:hover{color:var(--h)}
+.cvd__frame{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:600px){.cvd__actions a:last-of-type{display:none}}

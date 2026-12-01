@@ -13,7 +13,7 @@ export const project: ProjectSource = {
     en: "packctl updates the modpack on a Minecraft server. It replaces only the files that belong to the pack, leaves everything the owner added alone, and can roll an update back.",
     nl: "packctl werkt de modpack op een Minecraft-server bij. Het vervangt alleen de bestanden die bij de pack horen, laat alles wat de eigenaar zelf toevoegde met rust, en kan een update terugdraaien.",
   },
-  role: { en: "Author and maintainer", nl: "Auteur en onderhouder" },
+  role: { en: "Personal project, open source", nl: "Eigen project, open source" },
   year: "2026",
   status: { en: "First release", nl: "Eerste release" },
   stack: "Rust",
@@ -44,8 +44,8 @@ export const project: ProjectSource = {
     {
       title: { en: "Servers Set Up by Hand", nl: "Servers die met de hand werden opgezet" },
       text: {
-        en: "A server installed by hand or through a hosting panel keeps no record of which files came from the pack. An update could not tell an old pack mod from one the owner added, so old mods stayed behind. packctl adopt compares the server with the pack version it runs and records which files are the owner’s, so the next update knows what to replace.",
-        nl: "Een server die met de hand of via een hostingpaneel werd geïnstalleerd, houdt niet bij welke bestanden uit de pack komen. Een update kon een oude packmod dus niet onderscheiden van een mod die de eigenaar zelf toevoegde, en oude mods bleven staan. packctl adopt vergelijkt de server met de packversie die erop draait en noteert welke bestanden van de eigenaar zijn, zodat de volgende update weet wat te vervangen.",
+        en: "Many servers are installed by hand or through a hosting panel, so there is no list of which files came from the pack. packctl adopt compares the server with the pack and remembers which files the owner added, so the next update only replaces what belongs to the pack.",
+        nl: "Veel servers worden met de hand of via een hostingpaneel geïnstalleerd, dus er is geen lijst van welke bestanden uit de pack komen. packctl adopt vergelijkt de server met de pack en onthoudt welke bestanden de eigenaar zelf toevoegde, zodat de volgende update alleen vervangt wat bij de pack hoort.",
       },
     },
   ],

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { site } from "@/content/site";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Frame } from "@/components/frame";
 import { mdxComponents } from "@/components/mdx";
 import { Rise, Words } from "@/components/rise";
 import { rv } from "@/components/rv";
-import { defaultLocale, fill, isLocale, localePath, locales, localeTags } from "@/i18n/config";
+import { postLocale, fill, isLocale, localePath, locales, localeTags } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { alternates } from "@/i18n/metadata";
 import { adjacentPosts, formatDate, getAllPosts, getPost } from "@/lib/posts";
@@ -16,6 +17,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  if (!site.blog) return [];
   return locales.flatMap((locale) => getAllPosts().map((p) => ({ locale, slug: p.slug })));
 }
 
@@ -33,15 +35,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { locale, slug } = await params;
-  if (!isLocale(locale)) notFound();
+  if (!isLocale(locale) || !site.blog) notFound();
   const post = getPost(slug);
   if (!post) notFound();
   const t = getDictionary(locale).blog;
   const to = (p: string) => localePath(locale, p);
   // Posts are written in English. On a page in another language the post text is marked as
   // English, and a line under the title says so.
-  const translated = locale !== defaultLocale;
-  const postLang = translated ? localeTags[defaultLocale] : undefined;
+  const translated = locale !== postLocale;
+  const postLang = translated ? localeTags[postLocale] : undefined;
 
   const all = getAllPosts();
   const { newer, older } = adjacentPosts(all, slug);

@@ -24,6 +24,12 @@ export const site = {
     about: "/about/about.jpg",
   },
 
+  /**
+   * Whether the blog is on the site. Off, its pages answer 404 and it leaves the nav, footer, sitemap and RSS;
+   * the nav shows a CV link in its place. The posts stay in src/content/posts.
+   */
+  blog: false as boolean,
+
   /** The contact form's options. Their labels per language are in the dictionary. */
   contactReasons: ["internship", "project", "hi"] as const,
 } as const;
@@ -44,16 +50,16 @@ const siteText: Localized<SiteText> = {
   en: {
     location: "Belgium",
     description:
-      "Senne Cools is a freelance full-stack developer in Belgium and an Applied Computer Science student at Odisee. He builds and maintains web apps, and writes graphics and game tooling on the side.",
+      "Senne Cools is a full-stack developer and Applied Computer Science student at Odisee, in Belgium, looking for an internship from February 2027. He builds web apps, and graphics and game projects in his own time.",
     hero: {
-      eyebrow: "Freelance · Belgium",
+      eyebrow: "Looking for an internship · Feb 2027",
       title: ["Full-stack", "developer"],
-      intro: "I build web apps and keep them running after launch. I study Applied Computer Science at Odisee and graduate in 2027.",
+      intro: "I study Applied Computer Science at Odisee and build web apps with React, Next.js and TypeScript. I graduate in 2027.",
       photoAlt: "Senne Cools smiling on a rocky hilltop, with Athens and its hills in the background.",
     },
     about: {
-      lead: "I like owning a system end to end: the data model, the interface, the deploy and the fix when something breaks.",
-      text: "My largest project is Beyond Talent’s applicant tracking system, which I took from first sketch to production and still maintain. Alongside client work I build my own tools: a 3D renderer for PyTorch, a modpack updater in Rust and a Minecraft mod with more than 10,000 downloads.",
+      lead: "I’m Senne, an Applied Computer Science student at Odisee and a student developer at Beyond Talent.",
+      text: "There I built the system the recruiters work in every day, from the first sketch to production, and I still work on it. In my own time I build other things: a game engine from scratch, a 3D renderer for PyTorch and a Minecraft mod with more than 11,000 downloads.",
       photoAlt: "Senne Cools leaning on a snowy railing at a mountain viewpoint, with clouds behind him.",
       facts: [
         { label: "Code", value: "TypeScript, Rust, Java, Python" },
@@ -62,7 +68,8 @@ const siteText: Localized<SiteText> = {
       ],
     },
     contact: {
-      text: "For an internship, a freelance project or a question about something I built: write in Dutch or English. I usually reply within a few days.",
+      text: "For an internship, a project or a question about something I built: write in Dutch or English. I usually reply within a few days.",
+      availability: "Available for an internship from 15 February to 28 May 2027, Monday to Thursday, on site around Mechelen, Lier, Leuven or Antwerp.",
     },
     blog: {
       intro: "Project updates, things I learned and the decisions behind them.",
@@ -71,16 +78,16 @@ const siteText: Localized<SiteText> = {
   nl: {
     location: "België",
     description:
-      "Senne Cools is freelance full-stack developer in België en student Toegepaste Informatica aan Odisee. Hij bouwt en onderhoudt webapps, en schrijft daarnaast graphics- en gametools.",
+      "Senne Cools is full-stack developer en student Toegepaste Informatica aan Odisee, in België, op zoek naar een stage vanaf februari 2027. Hij bouwt webapps, en in zijn vrije tijd graphics- en gameprojecten.",
     hero: {
-      eyebrow: "Freelance · België",
+      eyebrow: "Op zoek naar een stage · feb 2027",
       title: ["Full-stack", "developer"],
-      intro: "Ik bouw webapps en blijf ze onderhouden als ze live staan. Ik volg Toegepaste Informatica aan Odisee en studeer af in 2027.",
+      intro: "Ik studeer Toegepaste Informatica aan Odisee en bouw webapps met React, Next.js en TypeScript. In 2027 studeer ik af.",
       photoAlt: "Senne Cools lachend op een rotsige heuvel, met Athene en de heuvels op de achtergrond.",
     },
     about: {
-      lead: "Ik neem een project het liefst van begin tot eind voor mijn rekening: het datamodel, de interface, de deploy en de fix als er iets misloopt.",
-      text: "Mijn grootste project is het rekruteringssysteem van Beyond Talent, dat ik van eerste schets tot productie bracht en nog altijd onderhoud. Naast klantwerk bouw ik mijn eigen tools: een 3D-renderer voor PyTorch, een modpack-updater in Rust en een Minecraft-mod met meer dan 10.000 downloads.",
+      lead: "Ik ben Senne, student Toegepaste Informatica aan Odisee en student developer bij Beyond Talent.",
+      text: "Daar bouwde ik het systeem waarin de recruiters elke dag werken, van de eerste schets tot productie, en ik werk er nog altijd aan. In mijn vrije tijd bouw ik andere dingen: een game-engine van nul, een 3D-renderer voor PyTorch en een Minecraft-mod met meer dan 11.000 downloads.",
       photoAlt: "Senne Cools leunend op een besneeuwde reling op een uitkijkpunt in de bergen, met wolken achter hem.",
       facts: [
         { label: "Code", value: "TypeScript, Rust, Java, Python" },
@@ -89,7 +96,8 @@ const siteText: Localized<SiteText> = {
       ],
     },
     contact: {
-      text: "Voor een stage, een freelanceproject of een vraag over iets wat ik bouwde: schrijf gerust in het Nederlands of het Engels. Meestal antwoord ik binnen een paar dagen.",
+      text: "Voor een stage, een project of een vraag over iets wat ik bouwde: schrijf gerust in het Nederlands of het Engels. Meestal antwoord ik binnen een paar dagen.",
+      availability: "Beschikbaar voor een stage van 15 februari tot 28 mei 2027, maandag tot donderdag, op locatie in de regio Mechelen, Lier, Leuven of Antwerpen.",
     },
     blog: {
       intro: "Projectupdates, wat ik leerde en de keuzes erachter.",

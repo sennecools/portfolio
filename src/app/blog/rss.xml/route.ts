@@ -5,6 +5,7 @@ import { buildRss } from "@/lib/rss";
 export const dynamic = "force-static";
 
 export function GET() {
+  if (!site.blog) return new Response("Not found", { status: 404 });
   const xml = buildRss(
     { title: `${site.name} — Blog`, description: getSiteText("en").blog.intro, siteUrl: site.url },
     getAllPosts(false),

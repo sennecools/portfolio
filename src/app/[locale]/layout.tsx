@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, DM_Mono, Instrument_Sans, League_Gothic } from "next/font/google";
 import { notFound } from "next/navigation";
+import { CvDialog } from "@/components/cv-dialog";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { RevealScript } from "@/components/reveal-script";
@@ -60,6 +61,7 @@ export default async function RootLayout({ children, params }: Props) {
           <Nav locale={locale} t={getDictionary(locale).nav} />
           {children}
           <Footer locale={locale} />
+          <CvDialog labels={getDictionary(locale).cvDialog} />
         </div>
       </body>
     </html>

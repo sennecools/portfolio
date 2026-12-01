@@ -3,8 +3,8 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 
 /**
  * The pages live under `app/[locale]`. The default language is served without a prefix, so
- * `/blog` is rewritten to `/en/blog` behind the scenes, and `/en/blog` redirects to `/blog` so each
- * page has one address. Other languages keep their prefix: `/nl/blog` is served as it is.
+ * `/work/astrum` is rewritten to `/nl/work/astrum` behind the scenes, and `/nl/work/astrum` redirects to
+ * `/work/astrum` so each page has one address. Other languages keep their prefix: `/en/work/astrum` is served as it is.
  */
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

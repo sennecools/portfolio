@@ -14,12 +14,12 @@ import type { ProjectSource } from "./types";
  */
 export const projects: ProjectSource[] = [
   beyondTalentAts,
+  beyondTalent,
   astrum,
   betterTablist,
   diffrast,
   starlinkTracker,
   packctl,
-  beyondTalent,
   taskboard,
 ];
 // Kept off the site for now (unfinished): sens-network, simple-economy, sens-additions.

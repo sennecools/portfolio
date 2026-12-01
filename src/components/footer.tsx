@@ -20,9 +20,14 @@ export function Footer({ locale }: { locale: Locale }) {
           </Link>
           <nav className="foot__nav t-ui" aria-label={t.nav.footer}>
             <Link href={to("/#work")}>{t.nav.work}</Link>
-            <Link href={to("/blog")}>{t.nav.blog}</Link>
+            {site.blog && <Link href={to("/blog")}>{t.nav.blog}</Link>}
             <Link href={to("/#about")}>{t.nav.about}</Link>
             <Link href={to("/#contact")}>{t.nav.contact}</Link>
+            {!site.blog && (
+              <a href={site.links.cv[locale]} target="_blank" rel="noreferrer">
+                {t.nav.cv}
+              </a>
+            )}
           </nav>
           <div className="foot__social t-ui">
             <a href={site.links.github} target="_blank" rel="noreferrer">

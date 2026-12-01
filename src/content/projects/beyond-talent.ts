@@ -13,7 +13,7 @@ export const project: ProjectSource = {
     en: "The website of Beyond Talent, a Belgian recruitment agency, in Dutch and English. Companies read what the agency can do for them; candidates browse open vacancies and apply.",
     nl: "De website van Beyond Talent, een Belgisch rekruteringsbureau, in het Nederlands en het Engels. Bedrijven lezen wat het bureau voor hen kan doen; kandidaten bekijken openstaande vacatures en solliciteren.",
   },
-  role: { en: "Freelance full-stack developer", nl: "Freelance full-stack developer" },
+  role: { en: "Developer (student job)", nl: "Developer (studentenjob)" },
   year: "2025–26",
   status: { en: "Live", nl: "Online" },
   stack: "Next.js · TypeScript · Tailwind CSS",
@@ -25,8 +25,8 @@ export const project: ProjectSource = {
     nl: "Startpagina van de Beyond Talent-website: de titel Unlock What’s Beyond met knoppen voor bedrijven en kandidaten.",
   },
   context: {
-    en: ["The agency’s recruiters manage their vacancies in the applicant tracking system I built for them, so the website had to show those vacancies without anyone copying them over by hand."],
-    nl: ["De recruiters van het bureau beheren hun vacatures in het rekruteringssysteem dat ik voor hen bouwde, dus de website moest die vacatures tonen zonder dat iemand ze met de hand overneemt."],
+    en: ["The recruiters already manage their vacancies in the system I built for them, so the website had to show those vacancies without anyone copying them over by hand."],
+    nl: ["De recruiters beheren hun vacatures al in het systeem dat ik voor hen bouwde, dus de website moest die vacatures tonen zonder dat iemand ze met de hand overtypt."],
   },
   built: {
     en: [

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { site } from "@/content/site";
 import { Frame } from "@/components/frame";
 import { PostList } from "@/components/post-list";
 import { Rise, Words } from "@/components/rise";
 import { getSiteText } from "@/content/site";
-import { defaultLocale, isLocale, localePath, localeTags } from "@/i18n/config";
+import { postLocale, isLocale, localePath, localeTags } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { alternates } from "@/i18n/metadata";
 import { collectTags, formatDate, getAllPosts } from "@/lib/posts";
@@ -24,12 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPage({ params }: Props) {
   const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  if (!isLocale(locale) || !site.blog) notFound();
   const t = getDictionary(locale).blog;
   const posts = getAllPosts();
   const latest = posts[0];
   // Posts are written in English; on pages in another language they say so to screen readers.
-  const postLang = locale === defaultLocale ? undefined : localeTags[defaultLocale];
+  const postLang = locale === postLocale ? undefined : localeTags[postLocale];
 
   return (
     <main>

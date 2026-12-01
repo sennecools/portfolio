@@ -44,7 +44,7 @@ describe("getNextProject", () => {
 });
 
 describe("groupByPlacement", () => {
-  it("splits projects into featured, strands and index, keeping order", () => {
+  it("splits projects into featured, strands and index (which also lists the featured one), keeping order", () => {
     const groups = groupByPlacement([
       project({ slug: "i1", placement: "index" }),
       project({ slug: "s1", placement: "strand" }),
@@ -53,7 +53,7 @@ describe("groupByPlacement", () => {
     ]);
     expect(groups.featured?.slug).toBe("f");
     expect(groups.strands.map((p) => p.slug)).toEqual(["s1", "s2"]);
-    expect(groups.index.map((p) => p.slug)).toEqual(["i1"]);
+    expect(groups.index.map((p) => p.slug)).toEqual(["i1", "f"]);
   });
 
   it("copes with no featured project", () => {

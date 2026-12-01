@@ -51,7 +51,8 @@ export function groupByPlacement(list: readonly Project[]) {
   return {
     featured: list.find((p) => p.placement === "featured"),
     strands: list.filter((p) => p.placement === "strand"),
-    index: list.filter((p) => p.placement === "index"),
+    // The featured project is also listed with the rest, so the list on its own covers everything.
+    index: list.filter((p) => p.placement === "index" || p.placement === "featured"),
   };
 }
 

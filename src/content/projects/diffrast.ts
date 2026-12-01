@@ -10,10 +10,10 @@ export const project: ProjectSource = {
     nl: "Rendert 3D-modellen in PyTorch en berekent hoe je ze aanpast tot ze op een foto lijken, op AMD of NVIDIA.",
   },
   intro: {
-    en: "diffrast renders 3D models in PyTorch and works out, for every pixel, how the image would change if the model changed. That lets a program fit a model to pictures automatically: its shape, texture, pose or lighting.",
-    nl: "diffrast rendert 3D-modellen in PyTorch en berekent voor elke pixel hoe het beeld zou veranderen als het model verandert. Zo kan een programma een model automatisch laten passen bij afbeeldingen: de vorm, textuur, houding of belichting.",
+    en: "diffrast is a Python library that renders 3D models in PyTorch in a way a program can learn from. Give it a model and a few pictures, and it works out how to change the model’s shape, colours or position until it matches them.",
+    nl: "diffrast is een Python-bibliotheek die 3D-modellen in PyTorch rendert op een manier waar een programma van kan leren. Geef het een model en een paar foto’s, en het berekent hoe de vorm, de kleuren of de positie van het model moeten veranderen tot het erop lijkt.",
   },
-  role: { en: "Author and maintainer", nl: "Auteur en onderhouder" },
+  role: { en: "Personal project, open source", nl: "Eigen project, open source" },
   year: "2026",
   status: { en: "In development", nl: "In ontwikkeling" },
   stack: "Python · PyTorch · Triton",
@@ -43,15 +43,7 @@ export const project: ProjectSource = {
       "Elke stap heeft een eenvoudige versie die makkelijk te controleren is en een snelle in Triton, die zowel op AMD- als op NVIDIA-kaarten draait; de tests zorgen dat beide hetzelfde antwoord geven. Op een AMD RX 9070 XT rendert het acht beelden van een model met 100.000 driehoeken en berekent het hoe het model moet veranderen, in 13 ms.",
     ],
   },
-  challenges: [
-    {
-      title: { en: "Learning From Edges", nl: "Leren van randen" },
-      text: {
-        en: "Whether a pixel shows the model or the background is a plain yes or no, so a normal render cannot say which way to move an outline. diffrast measures where each edge crosses between two pixels and blends them by that amount, which lets the outline move smoothly too.",
-        nl: "Of een pixel het model of de achtergrond toont, is gewoon ja of nee, dus een gewone render kan niet zeggen in welke richting een omtrek moet bewegen. diffrast meet waar elke rand tussen twee pixels doorloopt en mengt ze in die verhouding, waardoor ook de omtrek vloeiend kan bewegen.",
-      },
-    },
-  ],
+  challenges: [],
   gallery: [
     {
       src: "/projects/diffrast/gbuffer.jpg",

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { defaultLocale, type Locale, localeTags } from "@/i18n/config";
+import { type Locale, localeTags, postLocale } from "@/i18n/config";
 
 export type PostMeta = {
   slug: string;
@@ -84,7 +84,7 @@ const DATE_STYLES = {
 } as const satisfies Record<string, Intl.DateTimeFormatOptions>;
 
 /** A post date in the page’s language, e.g. "12 October 2026" or "12 oktober 2026". */
-export function formatDate(iso: string, style: keyof typeof DATE_STYLES = "long", locale: Locale = defaultLocale): string {
+export function formatDate(iso: string, style: keyof typeof DATE_STYLES = "long", locale: Locale = postLocale): string {
   const d = new Date(`${iso}T00:00:00Z`);
   return new Intl.DateTimeFormat(localeTags[locale], { ...DATE_STYLES[style], timeZone: "UTC" }).format(d);
 }

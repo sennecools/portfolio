@@ -4,16 +4,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { idx } from "@/components/rv";
+import { site } from "@/content/site";
 import { type Locale, localeNames, localePath, locales, localeTags, splitLocale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 
 /** Paths are written as in the default language; `localePath` adds the prefix of the page’s language. */
-const LINKS = [
-  { href: "/#work", key: "work", slot: "nav__1", section: "/work" },
-  { href: "/blog", key: "blog", slot: "nav__2", section: "/blog" },
-  { href: "/#about", key: "about", slot: "nav__4", section: null },
-  { href: "/#contact", key: "contact", slot: "nav__5", section: null },
-] as const;
+type NavLink = { href: string; key: "work" | "blog" | "about" | "contact" | "cv"; slot: string; section: string | null; file?: boolean };
+
+/**
+ * Two links either side of the name. With the blog: Work, Blog | About, Contact.
+ * Without it the CV takes the fourth place: Work, About | Contact, CV.
+ */
+const LINKS: readonly NavLink[] = site.blog
+  ? [
+      { href: "/#work", key: "work", slot: "nav__1", section: "/work" },
+      { href: "/blog", key: "blog", slot: "nav__2", section: "/blog" },
+      { href: "/#about", key: "about", slot: "nav__4", section: null },
+      { href: "/#contact", key: "contact", slot: "nav__5", section: null },
+    ]
+  : [
+      { href: "/#work", key: "work", slot: "nav__1", section: "/work" },
+      { href: "/#about", key: "about", slot: "nav__2", section: null },
+      { href: "/#contact", key: "contact", slot: "nav__4", section: null },
+      { href: "cv", key: "cv", slot: "nav__5", section: null, file: true },
+    ];
 
 /** The home-page sections the nav follows while you scroll (the ids behind the `/#…` links). */
 const SPIED = LINKS.flatMap((l) => (l.href.startsWith("/#") ? [l.href.slice(2)] : []));
@@ -91,6 +105,13 @@ export function Nav({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) {
   const reading = (href: string) => (path === "/" && spied !== null && href === `/#${spied}` ? "" : undefined);
   const link = (i: number) => {
     const l = LINKS[i]!;
+    // The CV is a PDF per language, opened in a new tab like the other CV links on the site.
+    if (l.file)
+      return (
+        <a className={`nav__link ${l.slot}`} href={site.links.cv[locale]} target="_blank" rel="noreferrer">
+          {t[l.key]}
+        </a>
+      );
     return (
       <Link className={`nav__link ${l.slot}`} href={localePath(locale, l.href)} aria-current={current(l.section)} data-current={reading(l.href)}>
         {t[l.key]}
@@ -136,7 +157,12 @@ export function Nav({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) {
           which also takes its links out of the tab order and the accessibility tree. */}
       <div id="nav-menu" className="nav__panel" data-open={menu ? "" : undefined}>
         <div className="wrap">
-          {LINKS.map((l, i) => (
+          {LINKS.map((l, i) =>
+            l.file ? (
+              <a key={l.href} className="t-title" href={site.links.cv[locale]} target="_blank" rel="noreferrer" style={idx(i)} onClick={() => setMenu(false)}>
+                {t[l.key]}
+              </a>
+            ) : (
             <Link
               key={l.href}
               className="t-title"
@@ -148,7 +174,8 @@ export function Nav({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) {
             >
               {t[l.key]}
             </Link>
-          ))}
+            ),
+          )}
         </div>
       </div>
       <noscript>

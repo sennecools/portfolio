@@ -3,11 +3,14 @@
  * format and an Open Graph locale below, add its dictionary in `dictionary.ts`, and fill in its
  * text in `src/content`. TypeScript lists every place that still needs a translation.
  */
-export const locales = ["en", "nl"] as const;
+export const locales = ["nl", "en"] as const;
 export type Locale = (typeof locales)[number];
 
-/** The default language is served without a prefix (`/blog`); the others get one (`/nl/blog`). */
-export const defaultLocale: Locale = "en";
+/** The default language is served without a prefix (`/work/astrum`); the others get one (`/en/work/astrum`). */
+export const defaultLocale: Locale = "nl";
+
+/** Blog posts are written in this language only; pages in other languages say so under the title. */
+export const postLocale: Locale = "en";
 
 /** How the language names itself, for the language switch. */
 export const localeNames: Record<Locale, string> = { en: "English", nl: "Nederlands" };
@@ -23,7 +26,7 @@ export function isLocale(value: string | undefined): value is Locale {
 
 /**
  * A site path in the given language. `path` is written as in the default language and may carry a
- * hash: `localePath("nl", "/#work")` is `/nl#work`, `localePath("en", "/blog")` stays `/blog`.
+ * hash: `localePath("en", "/#work")` is `/en#work`, `localePath("nl", "/blog")` stays `/blog`.
  */
 export function localePath(locale: Locale, path: string): string {
   const hashAt = path.indexOf("#");

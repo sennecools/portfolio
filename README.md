@@ -21,28 +21,28 @@ Open <http://localhost:3000>.
 
 ## Pages
 
-Every page exists in English at the root and in Dutch under `/nl`.
+Every page exists in Dutch at the root and in English under `/en`.
 
 | Route                        | Source                                     |
 | ---------------------------- | ------------------------------------------ |
-| `/`, `/nl`                   | `src/app/[locale]/page.tsx`                |
-| `/work/<slug>`, `/nl/work/…` | `src/app/[locale]/work/[slug]/page.tsx`    |
-| `/blog`, `/nl/blog`          | `src/app/[locale]/blog/page.tsx`           |
-| `/blog/<slug>`, `/nl/blog/…` | `src/app/[locale]/blog/[slug]/page.tsx`    |
+| `/`, `/en`                   | `src/app/[locale]/page.tsx`                |
+| `/work/<slug>`, `/en/work/…` | `src/app/[locale]/work/[slug]/page.tsx`    |
+| `/blog`, `/en/blog`          | `src/app/[locale]/blog/page.tsx`           |
+| `/blog/<slug>`, `/en/blog/…` | `src/app/[locale]/blog/[slug]/page.tsx`    |
 | `/blog/rss.xml`              | `src/app/blog/rss.xml/route.ts` (English)  |
 
 ## Languages
 
-`src/middleware.ts` serves English without a prefix (it rewrites `/blog` to `/en/blog` internally,
-and redirects `/en/blog` to `/blog`). Other languages keep their prefix.
+`src/middleware.ts` serves Dutch without a prefix (it rewrites `/work/astrum` to `/nl/work/astrum` internally,
+and redirects `/nl/work/astrum` to `/work/astrum`, so old `/nl` links keep working). Other languages keep their prefix.
 
 - **Interface text** (buttons, headings, the form, the 404 page) — `src/i18n/dictionary.ts`.
 - **Languages and URLs** — `src/i18n/config.ts`. Write links with `localePath(locale, "/blog")`.
 
 To add a language: add its code to `locales` in `src/i18n/config.ts` with a name, a date format and an
 Open Graph locale, add its dictionary, then run `npm run typecheck`. Every piece of content that still
-needs a translation shows up as an error. Blog posts stay in English; on other languages they are
-marked as English and say so under the title.
+needs a translation shows up as an error. Blog posts stay in English (`postLocale`); on other languages they
+are marked as English and say so under the title.
 
 ## Editing content
 
@@ -52,13 +52,15 @@ as `{ en: "…", nl: "…" }`; a plain string reads the same in every language (
 - **About you** — `src/content/site.ts`. Values in `[brackets]` are placeholders still to fill in.
 - **Projects** — one file per project in `src/content/projects`, listed in order in
   `src/content/projects.ts`. Leave a project out of that list to take it off the site (Sen's Network is
-  kept that way). `placement` decides where it shows on the home page: `featured` (one, large),
+  kept that way). `placement` decides where it shows on the home page: `featured` (one, large, and also listed with the rest),
   `strand` (the three cards) or `index` (the list). `icon` picks the monochrome glyph shown before the
   stack line (the set is in `src/components/icon.tsx`). Card summaries stay at or under 105 characters in
   every language, so the three cards end on the same line; a test checks it. Leave `challenges` empty
   unless the problem is one a reader would follow, and leave `stackRows` out unless a stack choice needs
   explaining: the stack line already lists the technology.
-- **Blog posts** — one `.mdx` file per post in `src/content/posts`. The file name is the URL.
+- **Blog posts** — one `.mdx` file per post in `src/content/posts`. The file name is the URL. The blog is
+  switched off for now (`blog: false` in `src/content/site.ts`): its pages answer 404 and the nav shows a CV
+  link in its place. Set it to `true` to bring it back.
 
   ```mdx
   ---
@@ -94,7 +96,9 @@ at 16:10 fill it edge to edge.
 The CV text lives in `cv/content.mjs`, in Dutch and English. After changing it, run `npm run cv`: it renders
 both versions with a local Brave or Chrome (set `CHROME_PATH` if neither is found) and writes
 `public/senne-cools-cv-nl.pdf` and `public/senne-cools-cv-en.pdf`. Each language of the site links its own
-version. The phone number is left out on purpose, because the PDFs are public.
+version; on desktop it opens in a dialog over the page (`src/components/cv-dialog.tsx`), on phones in a new tab. The phone number is left out on purpose, because the PDFs are public. To send one with your number,
+run `CV_PHONE="+32 …" npm run cv`: it also writes `cv/.build/senne-cools-cv-<lang>-met-telefoon.pdf`, which git ignores.
+The layout is a plain single-column text CV, so it also reads cleanly in applicant tracking systems.
 
 ## Contact form
 

@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import type { Metadata } from "next";
 import { defaultLocale, type Locale, localePath, locales, localeTags } from "./config";
 
@@ -13,6 +14,6 @@ export function alternates(locale: Locale, path: string): Metadata["alternates"]
   return {
     canonical: localePath(locale, path),
     languages,
-    types: { "application/rss+xml": "/blog/rss.xml" },
+    types: site.blog ? { "application/rss+xml": "/blog/rss.xml" } : undefined,
   };
 }

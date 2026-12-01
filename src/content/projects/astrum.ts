@@ -7,14 +7,14 @@ export const project: ProjectSource = {
   kind: { en: "Game engine", nl: "Game-engine" },
   icon: "planet",
   summary: {
-    en: "The engine for a space game I’m designing. It generates whole planets you can fly to and land on.",
-    nl: "De engine voor een ruimtegame die ik ontwerp. Ze genereert hele planeten waarop je kan landen.",
+    en: "A game engine I’m building from scratch. It generates a whole universe: planets, gas giants, comets.",
+    nl: "Een game-engine die ik van nul bouw. Ze genereert een heel universum: planeten, gasreuzen, kometen.",
   },
   intro: {
-    en: "Astrum is the engine for a space game I’m designing. It generates whole planets, with continents, oceans, mountains and clouds, and lets you fly from space down to the surface.",
-    nl: "Astrum is de engine voor een ruimtegame die ik ontwerp. Ze genereert volledige planeten, met continenten, oceanen, bergen en wolken, en laat je vanuit de ruimte naar het oppervlak vliegen.",
+    en: "Astrum is a game engine I’m building from scratch in Rust, without Unity or Unreal. It generates a whole universe: galaxies, planets with continents and oceans, gas giants with rings, and comets. You can fly from space all the way down to a planet’s surface. It isn’t a game yet.",
+    nl: "Astrum is een game-engine die ik van nul bouw in Rust, zonder Unity of Unreal. Ze genereert een heel universum: sterrenstelsels, planeten met continenten en oceanen, gasreuzen met ringen, en kometen. Je kan vanuit de ruimte tot op het oppervlak van een planeet vliegen. Een game is het nog niet.",
   },
-  role: { en: "Design, direction and review", nl: "Ontwerp, sturing en review" },
+  role: { en: "Personal project", nl: "Eigen project" },
   year: "2026",
   status: { en: "In development", nl: "In ontwikkeling" },
   stack: "Rust · Vulkan",
@@ -27,31 +27,23 @@ export const project: ProjectSource = {
   },
   context: {
     en: [
-      "In the game you travel between planets and land on them. Planets that big can’t be modelled by hand, so Astrum generates them from a seed, and the same seed always gives the same planet.",
+      "A universe that size can’t be made by hand, so everything in Astrum is generated. Each planet comes from a seed, a single number, and the same seed always gives the same planet.",
     ],
     nl: [
-      "In de game reis je tussen planeten en land je erop. Planeten van die grootte kan je niet met de hand modelleren, dus Astrum genereert ze uit een seed, en dezelfde seed geeft altijd dezelfde planeet.",
+      "Een universum van die grootte kan je niet met de hand maken, dus alles in Astrum wordt gegenereerd. Elke planeet komt uit een seed, één getal, en dezelfde seed geeft altijd dezelfde planeet.",
     ],
   },
   built: {
     en: [
-      "Astrum builds the planet around you as you move: the closer you get, the more detailed the terrain becomes, with oceans, clouds and an atmosphere on top and ringed gas giants in the sky.",
-      "Astrum Studio is the engine’s editor, for exploring the planets, tuning how the terrain is generated and measuring performance.",
+      "Everything is my own code, from the renderer on Vulkan to the terrain, oceans, clouds and atmosphere. The closer you fly to a planet, the more detail the terrain gets.",
+      "Astrum Studio is the editor that comes with the engine. I use it to explore the planets, tweak how the terrain is generated and keep an eye on performance.",
     ],
     nl: [
-      "Astrum bouwt de planeet rond je op terwijl je beweegt: hoe dichter je komt, hoe gedetailleerder het terrein, met oceanen, wolken en een atmosfeer erbovenop en gasreuzen met ringen aan de hemel.",
-      "Astrum Studio is de editor van de engine, om de planeten te verkennen, de terreingeneratie bij te stellen en de prestaties te meten.",
+      "Alles is eigen code, van de renderer op Vulkan tot het terrein, de oceanen, de wolken en de atmosfeer. Hoe dichter je bij een planeet vliegt, hoe meer detail het terrein krijgt.",
+      "Astrum Studio is de editor die bij de engine hoort. Daarmee verken ik de planeten, stel ik de terreingeneratie bij en hou ik de prestaties in het oog.",
     ],
   },
-  challenges: [
-    {
-      title: { en: "Same Seed, Same Planet", nl: "Zelfde seed, zelfde planeet" },
-      text: {
-        en: "Computers can round some maths functions slightly differently, so the same seed could grow a slightly different planet on another machine. Astrum uses its own versions of those functions that give exactly the same result everywhere, and tests check every generated planet against a stored copy.",
-        nl: "Computers ronden sommige wiskundige functies net anders af, waardoor dezelfde seed op een andere machine een net andere planeet zou opleveren. Astrum gebruikt eigen versies van die functies die overal exact hetzelfde resultaat geven, en tests vergelijken elke gegenereerde planeet met een bewaarde kopie.",
-      },
-    },
-  ],
+  challenges: [],
   gallery: [
     {
       src: "/projects/astrum/planet-from-orbit.jpg",

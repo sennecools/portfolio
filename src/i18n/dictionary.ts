@@ -11,6 +11,7 @@ const en = {
   nav: {
     work: "Work",
     blog: "Blog",
+    cv: "CV",
     about: "About",
     contact: "Contact",
     home: "Senne Cools, home",
@@ -118,13 +119,14 @@ const en = {
   links_selector: {
     open: "Open {label} in a new tab",
   },
+  cvDialog: { title: "CV — Senne Cools", download: "Download", openTab: "Open in new tab", close: "Close" },
   footer: {
     basedIn: "Based in {location}",
     backToTop: "Back to top",
   },
   notFound: {
     title: "Page Not Found",
-    text: "That page doesn’t exist, or it moved. The work and the blog are both still here.",
+    text: "That page doesn’t exist, or it moved. My work is still here.",
     home: "Back to home",
   },
 };
@@ -138,6 +140,7 @@ const nl: Dictionary = {
   nav: {
     work: "Werk",
     blog: "Blog",
+    cv: "Cv",
     about: "Over mij",
     contact: "Contact",
     home: "Senne Cools, startpagina",
@@ -244,13 +247,14 @@ const nl: Dictionary = {
   links_selector: {
     open: "{label} openen in een nieuw tabblad",
   },
+  cvDialog: { title: "Cv — Senne Cools", download: "Downloaden", openTab: "Openen in nieuw tabblad", close: "Sluiten" },
   footer: {
     basedIn: "Woont in {location}",
     backToTop: "Terug naar boven",
   },
   notFound: {
     title: "Pagina niet gevonden",
-    text: "Die pagina bestaat niet, of ze is verhuisd. Mijn werk en de blog staan er nog.",
+    text: "Die pagina bestaat niet, of ze is verhuisd. Mijn werk staat er nog.",
     home: "Terug naar de startpagina",
   },
 };

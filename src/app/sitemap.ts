@@ -9,9 +9,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
   const pages: { path: string; lastModified?: string }[] = [
     { path: "/" },
-    { path: "/blog" },
     ...projects.map((p) => ({ path: `/work/${p.slug}` })),
-    ...getAllPosts(false).map((p) => ({ path: `/blog/${p.slug}`, lastModified: p.date })),
+    ...(site.blog
+      ? [{ path: "/blog" }, ...getAllPosts(false).map((p) => ({ path: `/blog/${p.slug}`, lastModified: p.date }))]
+      : []),
   ];
   return locales.flatMap((locale) =>
     pages.map(({ path, lastModified }) => ({
