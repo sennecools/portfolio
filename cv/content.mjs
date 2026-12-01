@@ -35,7 +35,7 @@ export const content = [
         where: "Rekrutatiebureau · enige developer",
         points: [
           "Bouwde het ATS waarin de recruiters werken: kandidaten, vacatures, klanten, een gedeelde agenda en notities (Next.js, TypeScript, PostgreSQL).",
-          "Voerde de GDPR-bewaartermijnen in: het systeem berekent per dossier wanneer het vervalt en verwijdert vervallen gegevens automatisch.",
+          "Hield lange lijsten en pagina’s snel met caching (SWR) en lazy loading.",
           "Bouwde de publieke website in het Nederlands en Engels, gekoppeld aan het ATS: vacatures verschijnen vanzelf en sollicitaties komen binnen als kandidaat.",
         ],
       },
@@ -97,7 +97,7 @@ export const content = [
         where: "Recruitment agency · sole developer",
         points: [
           "Built the ATS the recruiters work in: candidates, vacancies, clients, a shared agenda and notes (Next.js, TypeScript, PostgreSQL).",
-          "Implemented GDPR retention: the system works out when each record expires and deletes expired data automatically.",
+          "Kept long lists and pages fast with caching (SWR) and lazy loading.",
           "Built the public website in Dutch and English, connected to the ATS: vacancies appear on their own and applications arrive as candidates.",
         ],
       },

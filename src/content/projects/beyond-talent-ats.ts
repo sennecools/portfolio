@@ -31,11 +31,9 @@ export const project: ProjectSource = {
   context: {
     en: [
       "A recruiter follows dozens of candidates at once, each for a different vacancy and often for different clients. The agency wanted one place where the whole team can see where every candidate stands and what comes next.",
-      "The system stores CVs and personal details, so it also has to follow the GDPR: the agency may only keep a candidate’s data for a limited time.",
     ],
     nl: [
       "Een recruiter volgt tientallen kandidaten tegelijk op, elk voor een andere vacature en vaak voor verschillende klanten. Het bureau wilde één plek waar het hele team ziet waar elke kandidaat staat en wat de volgende stap is.",
-      "Het systeem bewaart cv’s en persoonsgegevens, dus het moet ook de GDPR volgen: het bureau mag de gegevens van een kandidaat maar een beperkte tijd houden.",
     ],
   },
   built: {
@@ -54,10 +52,17 @@ export const project: ProjectSource = {
   },
   challenges: [
     {
-      title: { en: "Not Keeping Data Too Long", nl: "Gegevens niet te lang bewaren" },
+      title: { en: "Staying Fast With Long Lists", nl: "Snel blijven met lange lijsten" },
       text: {
-        en: "How long the agency may keep someone’s data depends on what happened with that candidate. The system works that out for every candidate, shows the recruiters when a decision is needed and deletes old data automatically.",
-        nl: "Hoe lang het bureau iemands gegevens mag bewaren, hangt af van wat er met die kandidaat gebeurde. Het systeem berekent dat voor elke kandidaat, toont de recruiters wanneer er een beslissing nodig is en verwijdert oude gegevens automatisch.",
+        en: "The lists of candidates, vacancies and companies keep growing. Instead of loading everything at once, a list loads rows in batches of 20 as you scroll and only keeps the batches around what you see. Every row has the same height, so the scroll position never jumps, and going back to a list loads only the batch you left off at.",
+        nl: "De lijsten met kandidaten, vacatures en bedrijven worden alsmaar langer. In plaats van alles in één keer te laden, laadt een lijst rijen per 20 terwijl je scrolt en houdt ze alleen de rijen rond wat je ziet bij. Elke rij is even hoog, dus de scrollpositie springt nooit, en als je terugkeert naar een lijst laadt alleen het stuk waar je was.",
+      },
+    },
+    {
+      title: { en: "Pages That Open Instantly", nl: "Pagina’s die meteen openen" },
+      text: {
+        en: "Lists and detail pages use SWR: what you have seen before appears straight from the cache and refreshes in the background, with a skeleton in the page’s own shape the first time. A candidate page only loads the tab you open, the agenda already loads the weeks before and after, and the server runs its database queries side by side instead of one after another.",
+        nl: "Lijsten en detailpagina’s gebruiken SWR: wat je al eens zag, staat meteen op het scherm uit de cache en wordt op de achtergrond ververst, met de eerste keer een skelet in de vorm van de pagina. Een kandidaatpagina laadt alleen het tabblad dat je opent, de agenda laadt de weken ervoor en erna al vooraf, en de server voert zijn databasevragen naast elkaar uit in plaats van na elkaar.",
       },
     },
   ],
