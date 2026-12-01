@@ -52,7 +52,6 @@ export const content = [
       },
     ],
     projects: [
-      { title: "Starlink Tracker", stack: "TypeScript · CesiumJS", text: "3D-wereldbol met 11.000+ satellieten, posities berekend in een Web Worker." },
       { title: "ToriBoard", stack: "React · SpacetimeDB", text: "Takenbord waarop teams elkaars wijzigingen live zien, ook offline." },
       { title: "Better TabList", stack: "Java", text: "Minecraft-servermod met 11.000+ downloads. Eén codebase bouwt en test 34 versies automatisch." },
       { title: "packctl", stack: "Rust", text: "CLI die modpackservers veilig bijwerkt zonder eigen bestanden te wissen, met rollback." },
@@ -114,7 +113,6 @@ export const content = [
       },
     ],
     projects: [
-      { title: "Starlink Tracker", stack: "TypeScript · CesiumJS", text: "3D globe with 11,000+ satellites, positions computed in a Web Worker." },
       { title: "ToriBoard", stack: "React · SpacetimeDB", text: "Task board where teams see each other’s changes live, even offline." },
       { title: "Better TabList", stack: "Java", text: "Minecraft server mod with 11,000+ downloads. One codebase builds and tests 34 versions automatically." },
       { title: "packctl", stack: "Rust", text: "CLI that updates modpack servers without wiping the owner’s files, with rollback." },
