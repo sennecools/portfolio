@@ -50,9 +50,9 @@ const siteText: Localized<SiteText> = {
   en: {
     location: "Belgium",
     description:
-      "Senne Cools is a full-stack developer and Applied Computer Science student at Odisee, in Belgium, looking for an internship from February 2027. He builds web apps, and graphics and game projects in his own time.",
+      "Senne Cools is a full-stack developer and Applied Computer Science student at Odisee in Belgium. He builds web apps, and graphics and game projects in his own time.",
     hero: {
-      eyebrow: "Looking for an internship · Feb 2027",
+      eyebrow: "Student developer · Belgium",
       title: ["Full-stack", "developer"],
       intro: "I study Applied Computer Science at Odisee and build web apps with React, Next.js and TypeScript. I graduate in 2027.",
       photoAlt: "Senne Cools smiling on a rocky hilltop, with Athens and its hills in the background.",
@@ -78,9 +78,9 @@ const siteText: Localized<SiteText> = {
   nl: {
     location: "België",
     description:
-      "Senne Cools is full-stack developer en student Toegepaste Informatica aan Odisee, in België, op zoek naar een stage vanaf februari 2027. Hij bouwt webapps, en in zijn vrije tijd graphics- en gameprojecten.",
+      "Senne Cools is full-stack developer en student Toegepaste Informatica aan Odisee in België. Hij bouwt webapps, en in zijn vrije tijd graphics- en gameprojecten.",
     hero: {
-      eyebrow: "Op zoek naar een stage · feb 2027",
+      eyebrow: "Student developer · België",
       title: ["Full-stack", "developer"],
       intro: "Ik studeer Toegepaste Informatica aan Odisee en bouw webapps met React, Next.js en TypeScript. In 2027 studeer ik af.",
       photoAlt: "Senne Cools lachend op een rotsige heuvel, met Athene en de heuvels op de achtergrond.",

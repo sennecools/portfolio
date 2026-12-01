@@ -16,15 +16,14 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const lines: Record<Locale, { role: string; seeking: string }> = {
-  nl: { role: "Student Toegepaste Informatica · Odisee", seeking: "Op zoek naar een stage vanaf februari 2027" },
-  en: { role: "Applied Computer Science student · Odisee", seeking: "Looking for an internship from February 2027" },
+const roles: Record<Locale, string> = {
+  nl: "Student Toegepaste Informatica · Odisee",
+  en: "Applied Computer Science student · Odisee",
 };
 
 export default async function OpenGraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "nl";
-  const text = lines[locale];
   const photo = await readFile(path.join(process.cwd(), "public", site.photos.hero));
   const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
   const host = new URL(site.url).host;
@@ -40,10 +39,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 92, lineHeight: 1, letterSpacing: -2, fontWeight: 600 }}>{site.name}</div>
             <div style={{ fontSize: 40, marginTop: 18 }}>Full-stack developer</div>
-            <div style={{ fontSize: 26, marginTop: 28, color: "rgba(240,234,223,.64)" }}>{text.role}</div>
-            <div style={{ display: "flex", marginTop: 14 }}>
-              <div style={{ fontSize: 26, padding: "8px 14px", background: "#ff4f1f", color: "#131110" }}>{text.seeking}</div>
-            </div>
+            <div style={{ fontSize: 26, marginTop: 28, color: "rgba(240,234,223,.64)" }}>{roles[locale]}</div>
           </div>
           <div style={{ fontSize: 24, color: "rgba(240,234,223,.64)" }}>{host}</div>
         </div>
