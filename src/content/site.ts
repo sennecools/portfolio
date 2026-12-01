@@ -33,11 +33,10 @@ export type ContactReason = (typeof site.contactReasons)[number];
 type SiteText = {
   location: string;
   description: string;
-  hero: { title: string[]; intro: string; photoAlt: string };
-  /** The four facts directly under the hero. */
-  glance: { label: string; value: string }[];
+  hero: { eyebrow: string; title: string[]; intro: string; photoAlt: string };
   about: { lead: string; text: string; photoAlt: string; facts: { label: string; value: string }[] };
-  contact: { text: string };
+  /** `availability`: one short line under the contact text, e.g. when you are free for an internship. Leave it out until it is real. */
+  contact: { text: string; availability?: string };
   blog: { intro: string };
 };
 
@@ -45,32 +44,25 @@ const siteText: Localized<SiteText> = {
   en: {
     location: "Belgium",
     description:
-      "Senne Cools is a full-stack developer and Applied Computer Science student in Belgium, building web apps, server tooling and self-hosted infrastructure.",
+      "Senne Cools is a freelance full-stack developer in Belgium and an Applied Computer Science student at Odisee. He builds and maintains web apps, and writes graphics and game tooling on the side.",
     hero: {
-      title: ["Web apps,", "server tools", "& game mods"],
-      intro:
-        "I’m an Applied Computer Science student at Odisee in Belgium. I built the applicant tracking system and website of a Belgian recruitment agency, and I write the tools and mods for the Minecraft servers I run.",
+      eyebrow: "Freelance · Belgium",
+      title: ["Full-stack", "developer"],
+      intro: "I build web apps and keep them running after launch. I study Applied Computer Science at Odisee and graduate in 2027.",
       photoAlt: "Senne Cools smiling on a rocky hilltop, with Athens and its hills in the background.",
     },
-    glance: [
-      { label: "Studying", value: "Applied CS · Odisee" },
-      { label: "Focus", value: "Full-stack · Systems" },
-      { label: "Based in", value: "Belgium" },
-      { label: "Languages", value: "Dutch · English" },
-    ],
     about: {
-      lead: "I build software people rely on every day, and I want to understand it all the way down.",
-      text: "My biggest project is the applicant tracking system of Beyond Talent, which I took from first sketch to production and still run. Alongside it I build things I want to get to the bottom of: a 3D renderer for the GPU, a game engine in Rust and a Minecraft mod with more than 10,000 downloads.",
+      lead: "I like owning a system end to end: the data model, the interface, the deploy and the fix when something breaks.",
+      text: "My largest project is Beyond Talent’s applicant tracking system, which I took from first sketch to production and still maintain. Alongside client work I build my own tools: a 3D renderer for PyTorch, a modpack updater in Rust and a Minecraft mod with more than 10,000 downloads.",
       photoAlt: "Senne Cools leaning on a snowy railing at a mountain viewpoint, with clouds behind him.",
       facts: [
-        { label: "Studying", value: "Applied Computer Science, Odisee, graduating 2027" },
         { label: "Code", value: "TypeScript, Rust, Java, Python" },
         { label: "Web", value: "React, Next.js, PostgreSQL" },
-        { label: "Systems", value: "Linux, Docker, Vercel, Cloudflare" },
+        { label: "Languages", value: "Dutch, English" },
       ],
     },
     contact: {
-      text: "A question about something I built, a project, or an opening in your team? Write to me in Dutch or English. I usually reply within a few days.",
+      text: "For an internship, a freelance project or a question about something I built: write in Dutch or English. I usually reply within a few days.",
     },
     blog: {
       intro: "Project updates, things I learned and the decisions behind them.",
@@ -79,32 +71,25 @@ const siteText: Localized<SiteText> = {
   nl: {
     location: "België",
     description:
-      "Senne Cools is full-stack developer en student Toegepaste Informatica in België. Hij bouwt webapps, servertools en zelfgehoste infrastructuur.",
+      "Senne Cools is freelance full-stack developer in België en student Toegepaste Informatica aan Odisee. Hij bouwt en onderhoudt webapps, en schrijft daarnaast graphics- en gametools.",
     hero: {
-      title: ["Webapps,", "servertools", "& gamemods"],
-      intro:
-        "Ik studeer Toegepaste Informatica aan Odisee. Ik bouwde het rekruteringssysteem en de website van een Belgisch rekrutatiebureau, en ik schrijf de tools en mods voor de Minecraft-servers die ik draai.",
+      eyebrow: "Freelance · België",
+      title: ["Full-stack", "developer"],
+      intro: "Ik bouw webapps en blijf ze onderhouden als ze live staan. Ik volg Toegepaste Informatica aan Odisee en studeer af in 2027.",
       photoAlt: "Senne Cools lachend op een rotsige heuvel, met Athene en de heuvels op de achtergrond.",
     },
-    glance: [
-      { label: "Studie", value: "Toegepaste Informatica · Odisee" },
-      { label: "Focus", value: "Full-stack · Systemen" },
-      { label: "Woont in", value: "België" },
-      { label: "Talen", value: "Nederlands · Engels" },
-    ],
     about: {
-      lead: "Ik bouw software waar mensen elke dag op rekenen, en ik wil begrijpen hoe ze tot onderaan werkt.",
-      text: "Mijn grootste project is het rekruteringssysteem van Beyond Talent, dat ik van eerste schets tot productie bracht en nog altijd beheer. Daarnaast bouw ik dingen die ik tot op de bodem wil begrijpen: een 3D-renderer voor de GPU, een game-engine in Rust en een Minecraft-mod met meer dan 10.000 downloads.",
+      lead: "Ik neem een project het liefst van begin tot eind voor mijn rekening: het datamodel, de interface, de deploy en de fix als er iets misloopt.",
+      text: "Mijn grootste project is het rekruteringssysteem van Beyond Talent, dat ik van eerste schets tot productie bracht en nog altijd onderhoud. Naast klantwerk bouw ik mijn eigen tools: een 3D-renderer voor PyTorch, een modpack-updater in Rust en een Minecraft-mod met meer dan 10.000 downloads.",
       photoAlt: "Senne Cools leunend op een besneeuwde reling op een uitkijkpunt in de bergen, met wolken achter hem.",
       facts: [
-        { label: "Studie", value: "Toegepaste Informatica, Odisee, afstuderen in 2027" },
         { label: "Code", value: "TypeScript, Rust, Java, Python" },
         { label: "Web", value: "React, Next.js, PostgreSQL" },
-        { label: "Systemen", value: "Linux, Docker, Vercel, Cloudflare" },
+        { label: "Talen", value: "Nederlands, Engels" },
       ],
     },
     contact: {
-      text: "Een vraag over iets wat ik bouwde, een project, of een plaats in je team? Schrijf me in het Nederlands of Engels. Meestal antwoord ik binnen een paar dagen.",
+      text: "Voor een stage, een freelanceproject of een vraag over iets wat ik bouwde: schrijf gerust in het Nederlands of het Engels. Meestal antwoord ik binnen een paar dagen.",
     },
     blog: {
       intro: "Projectupdates, wat ik leerde en de keuzes erachter.",

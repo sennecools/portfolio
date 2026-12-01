@@ -3,9 +3,9 @@ import type { ProjectSource } from "../types";
 export const project: ProjectSource = {
   slug: "sens-additions",
   placement: "index",
-  category: "Minecraft",
   title: "Sen’s Additions",
   kind: "Modpack",
+  icon: "pickaxe",
   summary: {
     en: "A Minecraft modpack of more than 350 mods that still runs smoothly. About 1,900 downloads on Modrinth.",
     nl: "Een Minecraft-modpack van meer dan 350 mods die toch vlot draait. Ongeveer 1.900 downloads op Modrinth.",

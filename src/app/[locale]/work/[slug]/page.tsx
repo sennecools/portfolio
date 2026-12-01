@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Frame } from "@/components/frame";
-import { Rise, Words } from "@/components/rise";
+import { Icon, type FactIcon } from "@/components/icon";
+import { Words } from "@/components/rise";
 import { rv } from "@/components/rv";
 import { SectionSpy } from "@/components/section-spy";
 import { Showcase, type ShowcaseSlide } from "@/components/showcase";
+import { Type } from "@/components/type";
 import { projects } from "@/content/projects";
 import { isLocale, localePath, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { alternates } from "@/i18n/metadata";
-import { publicImageSize } from "@/lib/image-size";
 import { withLiveStats } from "@/lib/live-stats";
 import { getNextProject, getProject, getProjects } from "@/lib/projects";
 
@@ -49,17 +50,18 @@ export default async function ProjectPage({ params }: Props) {
   const t = getDictionary(locale);
   const next = getNextProject(project.slug, getProjects(locale));
   const [primary, ...secondary] = project.links;
-  // The cover and every gallery image that exists, shown together in the slideshow up top.
-  // Each slide carries its own pixel size, so the frame takes the shape of the image.
+  // The cover and every gallery image that exists, shown together in the slideshow up top, in one fixed frame.
   const slides: ShowcaseSlide[] = [
     ...(project.cover ? [{ src: project.cover, alt: project.coverAlt ?? project.title, caption: project.coverCaption }] : []),
     ...project.gallery.flatMap((g) => (g.src ? [{ src: g.src, alt: g.alt ?? g.caption, caption: g.caption }] : [])),
-  ].map((s) => ({ ...s, size: publicImageSize(s.src) ?? { width: 16, height: 10 } }));
+  ];
 
-  const facts = [
-    { label: t.facts.role, value: project.role },
-    { label: t.facts.year, value: project.year },
-    { label: t.facts.status, value: project.status },
+  // Under the intro, each with its icon; the stack is last and always on its own line (CSS).
+  const facts: { icon: FactIcon; label: string; value: string }[] = [
+    { icon: "role", label: t.facts.role, value: project.role },
+    { icon: "year", label: t.facts.year, value: project.year },
+    { icon: "status", label: t.facts.status, value: project.status },
+    { icon: "stack", label: t.facts.stack, value: project.stack },
   ];
 
   return (
@@ -73,20 +75,22 @@ export default async function ProjectPage({ params }: Props) {
             {t.project.allWork}
           </Link>
           <p className="t-meta dim phead__label">
-            {project.category} · {project.kind}
+            <Icon name={project.icon} size={14} />
+            <Type text={project.kind} delay={120} />
           </p>
           <h1 className="t-hero phead__title">
             <Words text={project.title} />
           </h1>
           <p className="t-lead phead__intro">{project.intro}</p>
-          <dl className="facts">
+          <ul className="pmeta">
             {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="t-meta">{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
+              <li key={f.icon} title={f.label}>
+                <Icon name={f.icon} />
+                <span className="sr-only">{f.label}: </span>
+                {f.value}
+              </li>
             ))}
-          </dl>
+          </ul>
           {primary && (
             <div className="phead__actions">
               <a className="btn btn--hue t-ui" href={primary.href} target="_blank" rel="noreferrer">
@@ -100,25 +104,28 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           )}
         </header>
-        <div className="wrap pcover-wrap">
-          {slides.length > 1 ? (
-            <Showcase
-              slides={slides}
-              label={`${project.title} — ${t.project.gallery}`}
-              labels={{ previous: t.project.previous, next: t.project.next, slide: t.project.slide }}
-            />
-          ) : (
-            <Frame
-              variant="plate"
-              className="pcover"
-              src={project.cover}
-              alt={project.coverAlt}
-              label={`${project.title} — ${project.kind}`}
-              priority
-              reveal="load"
-            />
-          )}
-        </div>
+        {/* Only when there is a real image: a case study never shows a placeholder plate. */}
+        {(slides.length > 1 || project.cover) && (
+          <div className="wrap pcover-wrap">
+            {slides.length > 1 ? (
+              <Showcase
+                slides={slides}
+                label={`${project.title} — ${t.project.gallery}`}
+                labels={{ previous: t.project.previous, next: t.project.next, slide: t.project.slide }}
+              />
+            ) : (
+              <Frame
+                variant="plate"
+                className="pcover"
+                src={project.cover}
+                alt={project.coverAlt}
+                label={`${project.title} — ${project.kind}`}
+                priority
+                reveal="load"
+              />
+            )}
+          </div>
+        )}
       </div>
 
       <div className="band-back">
@@ -198,22 +205,18 @@ export default async function ProjectPage({ params }: Props) {
           )}
 
           {next && (
-            <Link className="pnext" href={localePath(locale, `/work/${next.slug}`)} {...rv("rule")}>
-              <div>
-                <p className="t-meta dim" {...rv("fade")}>
-                  {t.project.nextProject}
-                </p>
-                <Rise as="p" className="t-section pnext__title">
-                  {next.title}
-                </Rise>
+            <nav className="pnav" aria-label={t.project.nextProject}>
+              <div className="rows" {...rv("rule")}>
+                <Link className="row row--next" href={localePath(locale, `/work/${next.slug}`)} {...rv("up-s")}>
+                  <span className="row__meta">{t.project.nextProject}</span>
+                  <span className="row__title">{next.title}</span>
+                  <span className="row__meta row__end">{next.stack}</span>
+                  <span className="row__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
               </div>
-              <span className="t-ui" {...rv("fade", { d0: 200 })}>
-                {t.project.viewProject}{" "}
-                <span className="arr" aria-hidden="true">
-                  →
-                </span>
-              </span>
-            </Link>
+            </nav>
           )}
           <div className="pend" />
         </div>

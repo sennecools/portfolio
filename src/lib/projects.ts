@@ -9,8 +9,8 @@ export function localizeProject(p: ProjectSource, locale: Locale): Project {
   return {
     slug: p.slug,
     title: p.title,
-    category: pick(p.category, locale),
     kind: pick(p.kind, locale),
+    icon: p.icon,
     summary: p.summary[locale],
     intro: p.intro[locale],
     role: pick(p.role, locale),
@@ -25,7 +25,7 @@ export function localizeProject(p: ProjectSource, locale: Locale): Project {
     coverCaption: p.coverCaption?.[locale],
     context: p.context[locale],
     built: p.built[locale],
-    stackRows: p.stackRows.map((r) => ({ label: pick(r.label, locale), value: pick(r.value, locale) })),
+    stackRows: (p.stackRows ?? []).map((r) => ({ label: pick(r.label, locale), value: pick(r.value, locale) })),
     challenges: p.challenges.map((c) => ({ title: c.title[locale], text: c.text[locale] })),
     gallery: p.gallery.map((g) => ({ src: g.src, alt: g.alt?.[locale], caption: g.caption[locale] })),
   };

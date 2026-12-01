@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Type } from "@/components/type";
 import { useSlidingIndicator } from "@/components/use-indicator";
+import { TYPE_SPEED } from "@/components/use-type-on";
 import { fill } from "@/i18n/config";
 
 export type SelectorLink = { id: string; label: string; display: string; href: string };
-
-/** Milliseconds per character when an address types itself out. */
-const TYPE_SPEED = 22;
 
 const OpenIcon = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -25,6 +24,8 @@ export function LinkSelector({ links, labelledBy, openLabel }: { links: Selector
   const [typed, setTyped] = useState<number | null>(null);
   // After the last character the caret lingers for two blinks and fades, instead of vanishing mid-word.
   const [settling, setSettling] = useState(false);
+  // On load the first address types itself out in CSS (no JavaScript needed); the first pick hands over to the timer.
+  const [intro, setIntro] = useState(true);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const tabs = useRef<HTMLDivElement>(null);
   useSlidingIndicator(tabs, ".links__tab[aria-selected='true']", active);
@@ -35,6 +36,7 @@ export function LinkSelector({ links, labelledBy, openLabel }: { links: Selector
   if (!current) return null;
 
   const pick = (i: number) => {
+    setIntro(false);
     if (timer.current) clearInterval(timer.current);
     setActive(i);
     setSettling(false);
@@ -103,7 +105,13 @@ export function LinkSelector({ links, labelledBy, openLabel }: { links: Selector
             aria-label={fill(openLabel, { label: current.label })}
           >
             <code>
-              <span className="links__text">{typing ? current.display.slice(0, typed) : current.display}</span>
+              {typing ? (
+                <span className="links__text">{current.display.slice(0, typed)}</span>
+              ) : intro ? (
+                <Type className="links__text" text={current.display} delay={600} />
+              ) : (
+                <span className="links__text">{current.display}</span>
+              )}
               {typing && <span className="caret" aria-hidden="true" />}
               {settling && !typing && (
                 <span

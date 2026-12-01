@@ -3,7 +3,9 @@ import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
+import { CopyEmail } from "@/components/copy-email";
 import { Frame } from "@/components/frame";
+import { Icon } from "@/components/icon";
 import { LinkSelector, type SelectorLink } from "@/components/link-selector";
 import { Rise } from "@/components/rise";
 import { idx, rv } from "@/components/rv";
@@ -45,7 +47,7 @@ export default async function HomePage({ params }: Props) {
           <div className="wrap">
             <div className="hero__grid">
               <div className="hero__copy">
-                <p className="t-meta dim hero__eyebrow">{t.home.eyebrow}</p>
+                <p className="t-meta dim hero__eyebrow">{text.hero.eyebrow}</p>
                 <h1 className="t-hero hero__title">
                   {/* Each line sits in a mask (.line) and rises out of it on load. */}
                   {text.hero.title.map((line, i) => (
@@ -79,15 +81,6 @@ export default async function HomePage({ params }: Props) {
                 reveal="load"
               />
             </div>
-
-            <dl className="glance">
-              {text.glance.filter(isReal).map((g) => (
-                <div key={g.label}>
-                  <dt className="t-meta">{g.label}</dt>
-                  <dd>{g.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 
@@ -103,8 +96,9 @@ export default async function HomePage({ params }: Props) {
               />
               <div className="featured__body" {...rv("rule")}>
                 <div>
-                  <p className="t-meta dim" {...rv("fade")}>
-                    {t.home.featured} · {featured.category}
+                  <p className="t-meta dim featured__label" {...rv("fade")}>
+                    <Icon name={featured.icon} size={14} />
+                    {featured.kind}
                   </p>
                   <Rise className="t-section featured__title" id="featured-title" d0={80}>
                     {featured.title}
@@ -114,7 +108,7 @@ export default async function HomePage({ params }: Props) {
                   </p>
                   <div className="featured__actions" {...rv("fade", { d0: 200 })}>
                     <Link className="btn btn--hue t-ui" href={to(`/work/${featured.slug}`)}>
-                      {t.home.readCaseStudy}
+                      {t.project.viewProject}
                     </Link>
                     {featured.links.map((l) => (
                       <a key={l.href} className="btn btn--wash t-ui" href={l.href} target="_blank" rel="noreferrer">
@@ -171,10 +165,14 @@ export default async function HomePage({ params }: Props) {
                     sizes="(max-width: 960px) 100vw, 344px"
                     reveal="none"
                   />
-                  <p className="t-meta item__label">{p.category}</p>
+                  <p className="t-meta dim item__meta">
+                    <Icon name={p.icon} size={14} />
+                    <span className="sr-only">{p.kind}: </span>
+                    {p.stack}
+                  </p>
                   <h3 className="t-title item__title">{p.title}</h3>
                   <p className="item__text">{p.summary}</p>
-                  <span className="t-ui t-link item__more">{t.home.caseStudy}</span>
+                  <span className="t-ui t-link item__more">{t.project.viewProject}</span>
                 </Link>
               ))}
             </div>
@@ -189,7 +187,7 @@ export default async function HomePage({ params }: Props) {
                 {index.map((p) => (
                   <Link key={p.slug} className="row" href={to(`/work/${p.slug}`)} {...rv("up-s")}>
                     <span className="row__title">{p.title}</span>
-                    <span className="row__meta">{p.stack}</span>
+                    <span className="row__meta row__stack">{p.stack}</span>
                     <span className="row__meta row__end">{p.year}</span>
                     <span className="row__arrow" aria-hidden="true">
                       →
@@ -251,12 +249,23 @@ export default async function HomePage({ params }: Props) {
               <p className="contact__text" {...rv("up")}>
                 {text.contact.text}
               </p>
+              {text.contact.availability && (
+                <p className="t-meta contact__avail" {...rv("fade")}>
+                  {text.contact.availability}
+                </p>
+              )}
               <ul className="contact__list" {...rv("rule", { step: "s" })}>
                 <li {...rv("up-s")}>
                   <span className="t-meta dim">{t.home.email}</span>
-                  <a className="contact__val" href={`mailto:${site.email}`}>
-                    {site.email}
-                  </a>
+                  <span className="contact__email">
+                    <CopyEmail
+                      email={site.email}
+                      t={{ copy: t.contact.copy, copied: t.contact.copied, copyLabel: t.contact.copyLabel, copiedNote: t.contact.copiedNote }}
+                    />
+                    <a className="contact__val" href={`mailto:${site.email}`}>
+                      {site.email}
+                    </a>
+                  </span>
                 </li>
                 <li {...rv("up-s")}>
                   <span className="t-meta dim">LinkedIn</span>
@@ -269,10 +278,6 @@ export default async function HomePage({ params }: Props) {
                   <a className="contact__val" href={site.links.github} target="_blank" rel="noreferrer">
                     {display(site.links.github).replace("github.com/", "")}
                   </a>
-                </li>
-                <li {...rv("up-s")}>
-                  <span className="t-meta dim">{t.home.basedIn}</span>
-                  <span className="contact__val">{text.location}</span>
                 </li>
               </ul>
             </div>

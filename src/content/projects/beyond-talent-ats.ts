@@ -5,20 +5,20 @@ const shot = (name: string) => `/projects/beyond-talent-ats/${name}.jpg`;
 export const project: ProjectSource = {
   slug: "beyond-talent-ats",
   title: "Beyond Talent ATS",
-  category: { en: "Client work", nl: "Klantproject" },
   kind: { en: "Applicant tracking system", nl: "Rekruteringssysteem" },
+  icon: "users",
   summary: {
-    en: "The applicant tracking system a Belgian recruitment agency runs on: candidates, vacancies, clients, a shared agenda and GDPR retention in one place. I designed, built and run it.",
-    nl: "Het rekruteringssysteem waarop een Belgisch rekrutatiebureau draait: kandidaten, vacatures, klanten, een gedeelde agenda en GDPR-bewaartermijnen op één plek. Ik ontwierp, bouwde en beheer het.",
+    en: "The applicant tracking system a Belgian recruitment agency works in every day, from the first application to the hire. I designed and built it, and I maintain it.",
+    nl: "Het systeem waarin een Belgisch rekruteringsbureau elke dag werkt, van de eerste sollicitatie tot de aanwerving. Ik ontwierp en bouwde het, en ik onderhoud het.",
   },
   intro: {
-    en: "Beyond Talent is a Belgian recruitment agency. This is the system its recruiters work in every day: they follow each candidate through every vacancy, plan interviews together, keep notes for the team and stay within the GDPR, while the agency’s website reads its vacancies from it.",
-    nl: "Beyond Talent is een Belgisch rekrutatiebureau. Dit is het systeem waarin de recruiters elke dag werken: ze volgen elke kandidaat door elke vacature, plannen samen gesprekken, houden notities bij voor het team en blijven binnen de GDPR, terwijl de website van het bureau er zijn vacatures uit haalt.",
+    en: "Beyond Talent is a Belgian recruitment agency, and this is the system its recruiters work in every day. They follow each candidate through every vacancy, plan interviews together and keep notes for the team.",
+    nl: "Beyond Talent is een Belgisch rekruteringsbureau, en dit is het systeem waarin de recruiters elke dag werken. Ze volgen elke kandidaat door elke vacature, plannen samen gesprekken en houden notities bij voor het team.",
   },
-  role: { en: "Full-stack developer · freelance", nl: "Full-stack developer · freelance" },
+  role: { en: "Freelance full-stack developer", nl: "Freelance full-stack developer" },
   year: "2025–26",
-  status: { en: "Live", nl: "In gebruik" },
-  stack: "Next.js · TypeScript · PostgreSQL",
+  status: { en: "In daily use, private", nl: "Dagelijks in gebruik, privé" },
+  stack: "Next.js · TypeScript · PostgreSQL · Prisma",
   placement: "featured",
   links: [],
   cover: shot("dashboard"),
@@ -30,55 +30,33 @@ export const project: ProjectSource = {
   context: {
     en: [
       "A recruiter follows dozens of candidates at once, each in a different stage for a different vacancy, often for several clients. The agency needed one place where the whole team sees where every candidate stands, what happens next and who is talking to whom.",
-      "The system stores CVs and personal details, so privacy is part of the design rather than an afterthought: the GDPR decides how long the agency may keep each candidate’s data, and it is built so more than one agency can use it, each seeing only its own data.",
+      "The system holds CVs and personal details, so privacy was part of the design from the start: the GDPR decides how long the agency may keep each candidate’s data.",
     ],
     nl: [
       "Een recruiter volgt tientallen kandidaten tegelijk op, elk in een andere fase voor een andere vacature, vaak voor verschillende klanten. Het bureau had één plek nodig waar het hele team ziet waar elke kandidaat staat, wat de volgende stap is en wie met wie praat.",
-      "Het systeem bewaart cv’s en persoonsgegevens, dus privacy zit in het ontwerp en niet achteraf: de GDPR bepaalt hoe lang het bureau de gegevens van elke kandidaat mag houden. Het is ook zo gebouwd dat meerdere bureaus het kunnen gebruiken, elk met alleen hun eigen gegevens.",
+      "Het systeem bewaart cv’s en persoonsgegevens, dus privacy zat van in het begin in het ontwerp: de GDPR bepaalt hoe lang het bureau de gegevens van elke kandidaat mag houden.",
     ],
   },
   built: {
     en: [
       "Every vacancy has its own pipeline, from new to hired, with stages the agency can rename and reorder. A candidate can be in several vacancies at once, each at its own stage, and the dashboard flags anyone who has sat in the first stage for three days.",
-      "A candidate’s profile brings everything together: upcoming interviews and follow-ups, the vacancies they are in, notes where colleagues can be mentioned with @, and a timeline of every call, email and status change. CVs and documents are stored privately and only served to signed-in users.",
+      "A candidate’s profile brings everything together: upcoming interviews and follow-ups, the vacancies they are in, notes where colleagues can be mentioned with @, and a timeline of every call, email and status change.",
       "The shared agenda links every appointment to a candidate, vacancy or client, colours it by type and checks whether the recruiter is free. Search with ⌘K finds any candidate, vacancy or company from anywhere in the app.",
-      "The agency’s public website, which I also built, reads its vacancies through an API with a key per agency. Applications sent through the website arrive as candidates, and the system checks for duplicates first.",
+      "The agency’s public website, which I also built, reads its vacancies straight from the system. Applications sent through the website arrive as candidates, after a check for duplicates.",
     ],
     nl: [
       "Elke vacature heeft een eigen pipeline, van nieuw tot aangeworven, met fases die het bureau zelf kan hernoemen en herschikken. Een kandidaat kan in meerdere vacatures tegelijk zitten, elk in een eigen fase, en het overzicht toont wie al drie dagen in de eerste fase staat.",
-      "Het profiel van een kandidaat brengt alles samen: komende gesprekken en opvolging, de vacatures waarvoor hij loopt, notities waarin je collega’s met @ vermeldt, en een tijdlijn van elk telefoontje, elke mail en elke statuswijziging. Cv’s en documenten worden privé bewaard en alleen getoond aan wie ingelogd is.",
+      "Het profiel van een kandidaat brengt alles samen: komende gesprekken en opvolging, de vacatures waarvoor hij loopt, notities waarin je collega’s met @ vermeldt, en een tijdlijn van elk telefoontje, elke mail en elke statuswijziging.",
       "De gedeelde agenda koppelt elke afspraak aan een kandidaat, vacature of klant, kleurt ze per soort en controleert of de recruiter vrij is. Met ⌘K vind je vanuit elke pagina elke kandidaat, vacature of elk bedrijf.",
-      "De publieke website van het bureau, die ik ook bouwde, haalt zijn vacatures op via een API met een sleutel per bureau. Sollicitaties via de website komen binnen als kandidaat, en het systeem controleert eerst op dubbels.",
+      "De publieke website van het bureau, die ik ook bouwde, haalt zijn vacatures rechtstreeks uit het systeem. Sollicitaties via de website komen binnen als kandidaat, na een controle op dubbels.",
     ],
   },
-  stackRows: [
-    { label: "Framework", value: "Next.js 16, React 19, TypeScript" },
-    { label: { en: "Data", nl: "Database" }, value: "PostgreSQL, Prisma" },
-    { label: { en: "Files", nl: "Bestanden" }, value: { en: "Vercel Blob, private store for CVs", nl: "Vercel Blob, privé opslag voor cv’s" } },
-    { label: { en: "Background jobs", nl: "Achtergrondtaken" }, value: { en: "Vercel Cron: retention every night, notifications every 5 minutes", nl: "Vercel Cron: bewaartermijnen elke nacht, meldingen elke 5 minuten" } },
-    { label: "Monitoring", value: "Sentry" },
-    { label: "Tests", value: { en: "Vitest, about 800 tests", nl: "Vitest, ongeveer 800 tests" } },
-  ],
   challenges: [
     {
       title: { en: "Not Keeping Data Too Long", nl: "Gegevens niet te lang bewaren" },
       text: {
-        en: "Under the GDPR, how long the agency may keep a candidate’s data depends on what happened with that candidate. The system works out when each record expires, shows recruiters which ones need a decision, and deletes expired data every night.",
-        nl: "Hoe lang het bureau de gegevens van een kandidaat mag bewaren, hangt onder de GDPR af van wat er met die kandidaat gebeurde. Het systeem berekent wanneer elk dossier vervalt, toont recruiters welke een beslissing nodig hebben en verwijdert vervallen gegevens elke nacht.",
-      },
-    },
-    {
-      title: { en: "One System, Several Agencies", nl: "Eén systeem, meerdere bureaus" },
-      text: {
-        en: "Every record belongs to an organisation, and the server checks the user’s membership before any query runs, so one agency can never see another’s candidates. That check runs on almost every request, so the result is cached for 30 seconds to keep pages fast.",
-        nl: "Elk gegeven hoort bij een organisatie, en de server controleert het lidmaatschap van de gebruiker voor er ook maar één query loopt, zodat een bureau nooit de kandidaten van een ander ziet. Die controle gebeurt bij bijna elk verzoek, dus het resultaat wordt 30 seconden bewaard om de pagina’s snel te houden.",
-      },
-    },
-    {
-      title: { en: "Notifications Without the Wait", nl: "Meldingen zonder te wachten" },
-      text: {
-        en: "Mentioning a colleague in a note should not make saving the note slower. The note is saved together with a small outbox record, and a scheduled job turns those records into notifications for each person a few minutes later.",
-        nl: "Een collega vermelden in een notitie mag het bewaren niet trager maken. De notitie wordt samen met een klein outbox-record bewaard, en een geplande taak zet die records enkele minuten later om in meldingen voor elke persoon.",
+        en: "Under the GDPR, how long the agency may keep a candidate’s data depends on what happened with that candidate. The system works out when each record expires, shows recruiters which ones need a decision, and deletes expired data on its own.",
+        nl: "Hoe lang het bureau de gegevens van een kandidaat mag bewaren, hangt onder de GDPR af van wat er met die kandidaat gebeurde. Het systeem berekent wanneer elk dossier vervalt, toont recruiters welke een beslissing nodig hebben en verwijdert vervallen gegevens zelf.",
       },
     },
   ],
@@ -107,11 +85,6 @@ export const project: ProjectSource = {
       src: shot("vacancy"),
       alt: { en: "The candidates of one vacancy, each with their stage, next step, source and the date they were linked.", nl: "De kandidaten van één vacature, elk met hun fase, volgende stap, bron en de datum waarop ze gekoppeld werden." },
       caption: { en: "One vacancy: where every candidate stands and what comes next.", nl: "Eén vacature: waar elke kandidaat staat en wat er volgt." },
-    },
-    {
-      src: shot("candidates"),
-      alt: { en: "The candidate list with name, contact details, source, status and how many vacancies and talent pools each candidate is in.", nl: "De kandidatenlijst met naam, contactgegevens, bron, status en in hoeveel vacatures en werfreserves elke kandidaat zit." },
-      caption: { en: "All candidates, with saved views for daily work.", nl: "Alle kandidaten, met vaste weergaven voor het dagelijkse werk." },
     },
     {
       src: shot("search"),

@@ -7,7 +7,7 @@ function project(overrides: Partial<Project> = {}): Project {
   return {
     slug: "example",
     title: "Example",
-    category: "Open source",
+    icon: "terminal",
     kind: "CLI",
     summary: "A summary.",
     intro: "An intro.",
@@ -102,9 +102,14 @@ describe.each(locales)("the real project content in %s", (locale) => {
   it("has no leftover placeholders or empty text", () => {
     expect(JSON.stringify(list)).not.toMatch(/\[[A-Z][^\]]*\]|TODO|lorem/i);
     for (const p of list) {
-      for (const text of [p.category, p.kind, p.intro, p.role, p.status, ...p.context, ...p.built]) {
+      for (const text of [p.kind, p.intro, p.role, p.status, ...p.context, ...p.built]) {
         expect(text.trim(), p.slug).not.toBe("");
       }
     }
+  });
+
+  it("keeps card summaries short enough to clamp evenly", () => {
+    // Measured on the raw text, so "{downloads}" (11 characters) counts as longer than any real count.
+    for (const p of list.filter((x) => x.placement === "strand")) expect(p.summary.length, p.slug).toBeLessThanOrEqual(105);
   });
 });

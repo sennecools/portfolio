@@ -3,30 +3,27 @@ import type { ProjectSource } from "../types";
 export const project: ProjectSource = {
   slug: "taskboard",
   placement: "index",
-  category: { en: "School project", nl: "Schoolproject" },
   title: "ToriBoard",
-  kind: "Web app",
+  kind: { en: "Web app", nl: "Webapp" },
+  icon: "kanban",
   summary: {
-    en: "A task board for teams where everyone sees each other’s changes live. It began as a school project, and I rebuilt it on my own.",
-    nl: "Een takenbord voor teams waarop iedereen elkaars wijzigingen live ziet. Het begon als schoolproject, en ik bouwde het daarna alleen opnieuw.",
+    en: "A task board for teams where everyone sees changes, cursors and who’s online, live. Works offline too.",
+    nl: "Een takenbord voor teams waarop iedereen live wijzigingen, cursors en wie online is ziet. Werkt ook offline.",
   },
   intro: {
-    en: "ToriBoard is a task board for teams: columns of tasks that you drag from stage to stage. Everyone on a board sees changes, cursors and who is online as it happens, and it keeps working offline.",
-    nl: "ToriBoard is een takenbord voor teams: kolommen met taken die je van fase naar fase sleept. Iedereen op een bord ziet wijzigingen, cursors en wie online is terwijl het gebeurt, en het blijft offline werken.",
+    en: "ToriBoard is a task board for teams: columns of tasks you drag from stage to stage. Everyone on a board sees changes, cursors and who is online as it happens, and you can keep working offline.",
+    nl: "ToriBoard is een takenbord voor teams: kolommen met taken die je van fase naar fase sleept. Iedereen op een bord ziet wijzigingen, cursors en wie er online is terwijl het gebeurt, en je kan offline verder werken.",
   },
-  role: {
-    en: "Lead developer, then sole developer of the rebuild",
-    nl: "Hoofdontwikkelaar, daarna enige developer van de herbouw",
-  },
+  role: { en: "Team project, rebuilt solo", nl: "Teamproject, daarna zelf herbouwd" },
   year: "2025–26",
-  status: "Live",
-  stack: "React · SpacetimeDB",
+  status: { en: "Live", nl: "Online" },
+  stack: "React · TypeScript · SpacetimeDB",
   links: [
     { kind: "demo", href: "https://toriboard.sennerd.com/demo" },
     { kind: "site", href: "https://toriboard.sennerd.com/" },
   ],
   cover: "/projects/taskboard/board.jpg",
-  coverCaption: { en: "A board in dark mode, with a teammate’s live cursor.", nl: "Een bord in donkere modus, met de live cursor van een teamgenoot." },
+  coverCaption: { en: "A shared board with a teammate’s live cursor.", nl: "Een gedeeld bord met de live cursor van een teamgenoot." },
   coverAlt: {
     en: "A ToriBoard board in dark mode, with a second participant’s live cursor and presence avatar.",
     nl: "Een ToriBoard-bord in donkere modus, met de live cursor en avatar van een tweede deelnemer.",
@@ -41,19 +38,14 @@ export const project: ProjectSource = {
   },
   built: {
     en: [
-      "Tasks have checklists, comments, labels and due dates, and also appear in a week or month calendar. Each board has four roles, from owner to viewer, and the server checks what each person may do.",
-      "The app can be installed on a phone or computer like a regular app, and sends notifications.",
+      "Every change, cursor and avatar goes through SpacetimeDB, which passes it straight on to everyone on the board. Without a connection you keep working, and your changes sync as soon as you are back online.",
+      "Each board has four roles, from owner to viewer, and the server decides what each person may do. Tasks have checklists, comments, labels and due dates, and also show up in a week or month calendar.",
     ],
     nl: [
-      "Taken hebben checklists, reacties, labels en deadlines, en verschijnen ook in een week- of maandkalender. Elk bord heeft vier rollen, van eigenaar tot kijker, en de server controleert wat iedereen mag doen.",
-      "De app kan je op je gsm of computer installeren als een gewone app, en hij stuurt meldingen.",
+      "Elke wijziging, cursor en avatar gaat via SpacetimeDB, dat ze meteen doorgeeft aan iedereen op het bord. Zonder verbinding werk je gewoon verder, en je wijzigingen worden gesynchroniseerd zodra je terug online bent.",
+      "Elk bord heeft vier rollen, van eigenaar tot kijker, en de server beslist wat iemand mag doen. Taken hebben checklists, reacties, labels en deadlines, en staan ook in een week- of maandkalender.",
     ],
   },
-  stackRows: [
-    { label: "Frontend", value: "React, TypeScript, Tailwind CSS" },
-    { label: "Backend", value: "SpacetimeDB" },
-    { label: "Hosting", value: "Vercel" },
-  ],
   challenges: [
     {
       title: { en: "Moving Cards at the Same Time", nl: "Tegelijk kaartjes verslepen" },
@@ -74,14 +66,6 @@ export const project: ProjectSource = {
         en: "The landing page. Anyone can try a shared demo board without an account.",
         nl: "De landingspagina. Iedereen kan zonder account een gedeeld demobord uitproberen.",
       },
-    },
-    {
-      src: "/projects/taskboard/board-light.jpg",
-      alt: {
-        en: "A ToriBoard board in light mode with Backlog, To do, In progress and Done columns full of task cards.",
-        nl: "Een ToriBoard-bord in lichte modus met de kolommen Backlog, To do, In progress en Done vol taken.",
-      },
-      caption: { en: "A board in light mode.", nl: "Een bord in lichte modus." },
     },
     {
       src: "/projects/taskboard/calendar.jpg",

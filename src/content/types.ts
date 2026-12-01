@@ -17,23 +17,25 @@ export function pick<T>(value: T | Localized<T>, locale: Locale): T {
 /** The kind of a project link decides its button label, in every language. */
 export type LinkKind = "site" | "source" | "demo" | "releases" | "modrinth";
 
+/** The glyph before a project's stack line; it says what kind of thing the project is. Drawn in src/components/icon.tsx. */
+export type ProjectIcon = "users" | "window" | "kanban" | "globe" | "planet" | "cube" | "pickaxe" | "terminal";
+
 /** A project as written in `src/content/projects`, with its text in every language. */
 export type ProjectSource = {
   /** URL segment: /work/<slug> */
   slug: string;
   title: string;
-  /** Strand shown above the title, e.g. "Client work", "Open source". */
-  category: Text;
-  /** What kind of thing it is, e.g. "Web app", "Game mod". */
+  /** What kind of thing it is, e.g. "Web app". Read out with the icon; typed out on the case-study head. */
   kind: Text;
-  /** One or two sentences for cards on the home page. */
+  icon: ProjectIcon;
+  /** Card text: one or two sentences, at most 105 characters in every language, so cards clamp evenly at 3 lines. */
   summary: Localized<string>;
   /** Lead paragraph on the case-study page. */
   intro: Localized<string>;
   role: Text;
   year: string;
   status: Text;
-  /** Short stack line, e.g. "Rust · Vulkan". */
+  /** 2–4 names joined by " · ", e.g. "Rust · Vulkan". Shown on cards, rows, the featured block and the case-study facts. */
   stack: string;
   /**
    * Where it appears on the home page:
@@ -44,14 +46,15 @@ export type ProjectSource = {
   links: { kind: LinkKind; href: string }[];
   /** Modrinth project slug: "{downloads}" in the text is filled with its live download count. */
   modrinth?: string;
-  /** Image in /public, e.g. "/projects/packctl/cover.png". An orange plate is shown until it exists. */
+  /** Image in /public, e.g. "/projects/packctl/cover.png". Without one (and with at most one gallery image) the case study shows no cover block. */
   cover?: string;
   coverAlt?: Localized<string>;
   /** Short line under the cover in the slideshow; one or two lines at most. */
   coverCaption?: Localized<string>;
   context: Localized<string[]>;
   built: Localized<string[]>;
-  stackRows: { label: Text; value: Text }[];
+  /** Only for a stack choice worth explaining; the stack line already lists the technology. */
+  stackRows?: { label: Text; value: Text }[];
   /** Leave empty unless the problem is one a reader would follow. */
   challenges: { title: Localized<string>; text: Localized<string> }[];
   gallery: { src?: string; alt?: Localized<string>; caption: Localized<string> }[];
@@ -66,8 +69,8 @@ export type ProjectLink = {
 export type Project = {
   slug: string;
   title: string;
-  category: string;
   kind: string;
+  icon: ProjectIcon;
   summary: string;
   intro: string;
   role: string;

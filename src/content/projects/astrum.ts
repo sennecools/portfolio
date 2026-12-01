@@ -3,12 +3,12 @@ import type { ProjectSource } from "../types";
 export const project: ProjectSource = {
   slug: "astrum",
   placement: "strand",
-  category: "Game dev",
   title: "Astrum",
-  kind: "Game engine",
+  kind: { en: "Game engine", nl: "Game-engine" },
+  icon: "planet",
   summary: {
-    en: "The engine for a space game I’m designing. It generates whole planets, and you can fly from orbit down to the ground.",
-    nl: "De engine voor een ruimtegame die ik ontwerp. Ze genereert volledige planeten, en je kan vanuit de ruimte tot op de grond vliegen.",
+    en: "The engine for a space game I’m designing. It generates whole planets you can fly to and land on.",
+    nl: "De engine voor een ruimtegame die ik ontwerp. Ze genereert hele planeten waarop je kan landen.",
   },
   intro: {
     en: "Astrum is the engine for a space game I’m designing. It generates whole planets, with continents, oceans, mountains and clouds, and lets you fly from space down to the surface.",
@@ -36,18 +36,13 @@ export const project: ProjectSource = {
   built: {
     en: [
       "Astrum builds the planet around you as you move: the closer you get, the more detailed the terrain becomes, with oceans, clouds and an atmosphere on top and ringed gas giants in the sky.",
-      "I also built Astrum Studio, an editor for exploring the planets, tuning how the terrain is generated and measuring performance.",
+      "Astrum Studio is the engine’s editor, for exploring the planets, tuning how the terrain is generated and measuring performance.",
     ],
     nl: [
       "Astrum bouwt de planeet rond je op terwijl je beweegt: hoe dichter je komt, hoe gedetailleerder het terrein, met oceanen, wolken en een atmosfeer erbovenop en gasreuzen met ringen aan de hemel.",
-      "Ik bouwde ook Astrum Studio, een editor om de planeten te verkennen, de terreingeneratie bij te stellen en de prestaties te meten.",
+      "Astrum Studio is de editor van de engine, om de planeten te verkennen, de terreingeneratie bij te stellen en de prestaties te meten.",
     ],
   },
-  stackRows: [
-    { label: { en: "Language", nl: "Taal" }, value: "Rust" },
-    { label: { en: "Graphics", nl: "Graphics" }, value: "Vulkan" },
-    { label: "Editor", value: "egui" },
-  ],
   challenges: [
     {
       title: { en: "Same Seed, Same Planet", nl: "Zelfde seed, zelfde planeet" },

@@ -3,9 +3,9 @@ import type { ProjectSource } from "../types";
 export const project: ProjectSource = {
   slug: "simple-economy",
   placement: "index",
-  category: { en: "Source available", nl: "Broncode beschikbaar" },
   title: "Simple Economy",
   kind: { en: "Minecraft server mod", nl: "Minecraft-servermod" },
+  icon: "pickaxe",
   summary: {
     en: "A Minecraft server mod that gives players money and lets them open their own shops. About 900 downloads on Modrinth.",
     nl: "Een Minecraft-servermod die spelers geld geeft en ze hun eigen winkel laat openen. Ongeveer 900 downloads op Modrinth.",

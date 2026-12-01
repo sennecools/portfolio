@@ -3,17 +3,17 @@ import type { ProjectSource } from "../types";
 export const project: ProjectSource = {
   slug: "better-tablist",
   title: "Better TabList",
-  category: { en: "Source available", nl: "Broncode beschikbaar" },
   kind: { en: "Minecraft server mod", nl: "Minecraft-servermod" },
+  icon: "pickaxe",
   summary: {
-    en: "A Minecraft server mod that lets server owners design the player list. {downloads} downloads on Modrinth.",
-    nl: "Een Minecraft-servermod waarmee servereigenaars de spelerslijst zelf vormgeven. {downloads} downloads op Modrinth.",
+    en: "A server mod that lets Minecraft server owners design the player list. {downloads} downloads.",
+    nl: "Een servermod waarmee eigenaars van Minecraft-servers de spelerslijst vormgeven. {downloads} downloads.",
   },
   intro: {
     en: "Better TabList lets Minecraft server owners design the player list you see when you hold Tab: animated headers and footers, rank prefixes, AFK markers and live server statistics.",
     nl: "Met Better TabList geven Minecraft-servereigenaars de spelerslijst vorm die je ziet als je Tab ingedrukt houdt: bewegende kop- en voetteksten, rangen voor spelersnamen, AFK-markeringen en live serverstatistieken.",
   },
-  role: { en: "Author and maintainer", nl: "Auteur en onderhouder" },
+  role: { en: "Co-author, with NeofastFTL", nl: "Co-auteur, met NeofastFTL" },
   year: "2025–26",
   status: { en: "{downloads} downloads", nl: "{downloads} downloads" },
   modrinth: "better-tablist",
@@ -39,30 +39,25 @@ export const project: ProjectSource = {
   },
   built: {
     en: [
-      "I built the part that keeps the list up to date with live values such as the player count and server performance, plus AFK detection, sorting by rank, and colour and gradient text. If the server uses LuckPerms or FTB Ranks, the list shows those ranks too.",
+      "My part is what keeps the list filled with live values, such as the player count, TPS and memory use. I also built AFK detection, sorting by rank, and colour and gradient text. If the server uses LuckPerms or FTB Ranks, those ranks show up in the list too.",
       "One codebase covers Minecraft 1.21 to 26.3 on both NeoForge and Fabric, the two mod loaders. That is 34 versions of the mod, and every change builds and tests all of them automatically.",
     ],
     nl: [
-      "Ik bouwde het deel dat de lijst bijwerkt met live waarden zoals het aantal spelers en de prestaties van de server, plus AFK-detectie, sorteren op rang, en tekst in kleuren en kleurverlopen. Gebruikt de server LuckPerms of FTB Ranks, dan toont de lijst ook die rangen.",
+      "Mijn deel is wat de lijst vult met live waarden, zoals het aantal spelers, de TPS en het geheugengebruik. Daarnaast bouwde ik AFK-detectie, sorteren op rang, en tekst in kleuren en kleurverlopen. Gebruikt de server LuckPerms of FTB Ranks, dan verschijnen die rangen ook in de lijst.",
       "Eén codebase ondersteunt Minecraft 1.21 tot 26.3 op zowel NeoForge als Fabric, de twee modloaders. Dat zijn 34 versies van de mod, en elke wijziging bouwt en test ze allemaal automatisch.",
     ],
   },
-  stackRows: [
-    { label: { en: "Language", nl: "Taal" }, value: "Java" },
-    { label: { en: "Mod loaders", nl: "Modloaders" }, value: "NeoForge, Fabric" },
-    { label: "Build", value: "Gradle, GitHub Actions" },
-  ],
   challenges: [],
   gallery: [
     {
-      src: "/projects/better-tablist/gradient-showcase.png",
+      src: "/projects/better-tablist/in-game.jpg",
       alt: {
-        en: "Tab list with a gradient Aurora SMP title, a welcome line, a player with a health tag, and a footer with players online, ping, TPS and the server address.",
-        nl: "Spelerslijst met een Aurora SMP-titel in kleurverloop, een welkomstregel, een speler met levens en een voettekst met spelers online, ping, TPS en het serveradres.",
+        en: "Better TabList in game above a badlands river: a gradient header, player status names and a server status footer.",
+        nl: "Better TabList in de game boven een rivier in een woestijnlandschap: een kop in kleurverloop, spelersnamen met status en een voettekst met de serverstatus.",
       },
       caption: {
-        en: "Gradient text, a welcome line and live server statistics.",
-        nl: "Tekst in kleurverloop, een welkomstregel en live serverstatistieken.",
+        en: "In game on a survival server. Players join with an unmodified Minecraft.",
+        nl: "In de game op een survivalserver. Spelers doen mee met een gewone Minecraft.",
       },
     },
     {
@@ -94,19 +89,8 @@ export const project: ProjectSource = {
         nl: "Minimalistische spelerslijst met een Aurora SMP-titel, één speler en een voettekst met het aantal spelers en een Discord-uitnodiging.",
       },
       caption: {
-        en: "A minimal style with an animated title.",
-        nl: "Een minimalistische stijl met een bewegende titel.",
-      },
-    },
-    {
-      src: "/projects/better-tablist/in-game.jpg",
-      alt: {
-        en: "Better TabList in game above a badlands river: a gradient header, player status names and a server status footer.",
-        nl: "Better TabList in de game boven een rivier in een woestijnlandschap: een kop in kleurverloop, spelersnamen met status en een voettekst met de serverstatus.",
-      },
-      caption: {
-        en: "In game on a survival server. Players join with an unmodified Minecraft.",
-        nl: "In de game op een survivalserver. Spelers doen mee met een gewone Minecraft.",
+        en: "A minimal layout: server name, players online and a Discord link.",
+        nl: "Een minimalistische lay-out: servernaam, spelers online en een Discord-link.",
       },
     },
   ],

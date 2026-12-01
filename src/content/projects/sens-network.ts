@@ -4,9 +4,9 @@ import type { ProjectSource } from "../types";
 export const project: ProjectSource = {
   slug: "sens-network",
   placement: "index",
-  category: "Infrastructure",
   title: "Sen’s Network",
   kind: "Website",
+  icon: "window",
   summary: {
     en: "The website of my modded Minecraft servers. It shows which servers are online and charts how many people play.",
     nl: "De website van mijn modded Minecraft-servers. Ze toont welke servers online zijn en hoeveel mensen er spelen.",

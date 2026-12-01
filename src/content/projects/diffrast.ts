@@ -3,11 +3,11 @@ import type { ProjectSource } from "../types";
 export const project: ProjectSource = {
   slug: "diffrast",
   title: "diffrast",
-  category: "Open source",
   kind: { en: "Python library", nl: "Python-bibliotheek" },
+  icon: "cube",
   summary: {
-    en: "A Python library that renders 3D models and works out how to change them to match a picture. Runs on AMD and NVIDIA graphics cards.",
-    nl: "Een Python-bibliotheek die 3D-modellen rendert en uitrekent hoe je ze moet aanpassen om op een afbeelding te lijken. Werkt op grafische kaarten van AMD en NVIDIA.",
+    en: "Renders 3D models in PyTorch and works out how to change them to match a picture, on AMD or NVIDIA.",
+    nl: "Rendert 3D-modellen in PyTorch en berekent hoe je ze aanpast tot ze op een foto lijken, op AMD of NVIDIA.",
   },
   intro: {
     en: "diffrast renders 3D models in PyTorch and works out, for every pixel, how the image would change if the model changed. That lets a program fit a model to pictures automatically: its shape, texture, pose or lighting.",
@@ -16,7 +16,7 @@ export const project: ProjectSource = {
   role: { en: "Author and maintainer", nl: "Auteur en onderhouder" },
   year: "2026",
   status: { en: "In development", nl: "In ontwikkeling" },
-  stack: "Python · PyTorch",
+  stack: "Python · PyTorch · Triton",
   placement: "strand",
   links: [{ kind: "source", href: "https://github.com/sennecools/diffrast" }],
   cover: "/projects/diffrast/hero.jpg",
@@ -36,27 +36,13 @@ export const project: ProjectSource = {
   built: {
     en: [
       "I built every step of the render: drawing the triangles, blending values across them, applying textures, smoothing the edges and rendering see-through layers. Each step works backwards too, so a program can learn from the result.",
-      "Every step has a simple version that is easy to check and a fast version for the graphics card, and the tests make sure both give the same answers.",
+      "Every step has a simple version that is easy to check and a fast one written in Triton, which runs on AMD as well as NVIDIA cards; the tests make sure both give the same answers. On an AMD RX 9070 XT it renders eight views of a 100,000-triangle model, and works out how the model should change, in 13 ms.",
     ],
     nl: [
       "Ik bouwde elke stap van het renderen: de driehoeken tekenen, waarden over die driehoeken verdelen, texturen toepassen, randen gladmaken en doorzichtige lagen renderen. Elke stap werkt ook achterwaarts, zodat een programma van het resultaat kan leren.",
-      "Elke stap heeft een eenvoudige versie die makkelijk te controleren is en een snelle versie voor de grafische kaart, en de tests zorgen dat beide hetzelfde antwoord geven.",
+      "Elke stap heeft een eenvoudige versie die makkelijk te controleren is en een snelle in Triton, die zowel op AMD- als op NVIDIA-kaarten draait; de tests zorgen dat beide hetzelfde antwoord geven. Op een AMD RX 9070 XT rendert het acht beelden van een model met 100.000 driehoeken en berekent het hoe het model moet veranderen, in 13 ms.",
     ],
   },
-  stackRows: [
-    { label: { en: "Language", nl: "Taal" }, value: "Python, PyTorch" },
-    {
-      label: { en: "Graphics card", nl: "Grafische kaart" },
-      value: { en: "Triton, tested on an AMD RX 9070 XT", nl: "Triton, getest op een AMD RX 9070 XT" },
-    },
-    {
-      label: { en: "Speed", nl: "Snelheid" },
-      value: {
-        en: "8 views of a 100,000-triangle model, rendered and differentiated in 13 ms",
-        nl: "8 beelden van een model met 100.000 driehoeken, gerenderd en afgeleid in 13 ms",
-      },
-    },
-  ],
   challenges: [
     {
       title: { en: "Learning From Edges", nl: "Leren van randen" },

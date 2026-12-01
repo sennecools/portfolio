@@ -53,8 +53,11 @@ as `{ en: "…", nl: "…" }`; a plain string reads the same in every language (
 - **Projects** — one file per project in `src/content/projects`, listed in order in
   `src/content/projects.ts`. Leave a project out of that list to take it off the site (Sen's Network is
   kept that way). `placement` decides where it shows on the home page: `featured` (one, large),
-  `strand` (the three cards) or `index` (the list). Leave `challenges` empty unless the problem is one a
-  reader would follow.
+  `strand` (the three cards) or `index` (the list). `icon` picks the monochrome glyph shown before the
+  stack line (the set is in `src/components/icon.tsx`). Card summaries stay at or under 105 characters in
+  every language, so the three cards end on the same line; a test checks it. Leave `challenges` empty
+  unless the problem is one a reader would follow, and leave `stackRows` out unless a stack choice needs
+  explaining: the stack line already lists the technology.
 - **Blog posts** — one `.mdx` file per post in `src/content/posts`. The file name is the URL.
 
   ```mdx
@@ -82,7 +85,9 @@ as `{ en: "…", nl: "…" }`; a plain string reads the same in every language (
 | Your photos       | `public/about/hero.jpg` (hero) and `about.jpg` (About), set in `site.photos` |
 | CV                | `public/senne-cools-cv-en.pdf` and `-nl.pdf`, built from `cv/` (see below) |
 
-Until an image is set, the design's orange plate is shown in its place.
+Until an image is set, the design's orange plate is shown in its place on cards. A case study without a
+cover skips the image block. Slideshow images of any shape sit letterboxed in one 16:10 frame; captures
+at 16:10 fill it edge to edge.
 
 ### CV
 

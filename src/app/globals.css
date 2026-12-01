@@ -36,17 +36,17 @@ ul{padding:0;list-style:none}
   --t-mid:.28s;     /* exits, retracts, small glyph moves, menu close */
   --t-slow:.42s;    /* wipes in, underline draw, tab block, nav bar, menu open */
   --t-image:.9s;    /* picture scaling inside its frame on hover */
-  --in-text:.7s;    /* arrival: copy rising 12px */
-  --in-text-s:.6s;  /* arrival: rows, cells, small fades */
-  --in-mask:.85s;   /* arrival: heading lines and words rising behind a mask */
-  --in-wipe:.9s;    /* arrival: wide frames */
-  --in-wipe-s:.75s; /* arrival: small frames */
-  --in-rule:.8s;    /* arrival: a dotted rule drawing */
+  --in-text:.55s;   /* arrival: copy rising 12px */
+  --in-text-s:.45s; /* arrival: rows, cells, small fades */
+  --in-mask:.7s;    /* arrival: heading lines and words rising behind a mask */
+  --in-wipe:.75s;   /* arrival: wide frames */
+  --in-wipe-s:.6s;  /* arrival: small frames */
+  --in-rule:.6s;    /* arrival: a dotted rule drawing */
   --in-page:.36s;   /* a new page fading in after a client-side navigation */
   --rise:12px;--rise-s:8px;       /* how far copy / small items travel on arrival */
   --frame-zoom:1.06;              /* where a picture starts while its frame wipes open */
   --img-scale:1.05;               /* picture scale on card hover */
-  --d-glyph:4px;--d-title:6px;    /* arrow and row-title travel on hover */
+  --d-glyph:4px;                  /* arrow travel on hover; text never moves */
   --drift:6%;                     /* plate grain travel while scrolling (the layer overhangs 12%) */
   --step:60ms;                    /* stagger between lines that arrive together */
   --wipe-in:var(--t-slow);--wipe-out:var(--t-mid); /* a fill or line entering / leaving */
@@ -112,6 +112,10 @@ ul{padding:0;list-style:none}
 .kv li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-block:14px;border-bottom:1px solid var(--line)}
 .kv li span:last-child{color:var(--white);text-align:right}
 
+/* One section rhythm instead of 120/130/150/170: home, case studies and blog alike */
+.page{--sec:144px;--sec-s:104px}
+@media (max-width:860px){.page{--sec:96px;--sec-s:64px}}
+
 /* =========================================================
    Nav — symmetric
    ========================================================= */
@@ -138,10 +142,6 @@ ul{padding:0;list-style:none}
 .hero__label{margin:44px 0 16px;color:var(--muted)}
 .hero__art{justify-self:end;width:574px;aspect-ratio:574/621}
 
-/* At a glance: the facts a recruiter looks for, straight under the hero */
-.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:90px;padding-top:20px;border-top:1px dotted var(--muted)}
-.glance dt{color:var(--muted)}
-.glance dd{margin-top:10px;color:var(--white)}
 
 /* Link selector */
 .links{width:450px;max-width:100%}
@@ -178,7 +178,7 @@ ul{padding:0;list-style:none}
 .work__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;margin-top:56px}
 .item{display:grid;grid-template-rows:auto auto auto 1fr auto;text-decoration:none;color:var(--text)}
 .item__plate{aspect-ratio:333/300}
-.item__label{margin-top:22px;color:var(--muted)}
+.item__meta{display:flex;align-items:center;gap:8px;margin-top:22px}
 .item__title{margin-top:10px;transition:color var(--t-fast) var(--ease)}
 .item__text{margin-top:14px}
 .item__more{justify-self:start;margin-top:20px;font-size:14px}
@@ -206,21 +206,22 @@ ul{padding:0;list-style:none}
 .contact__val{color:var(--white);text-decoration:none;transition:color var(--t-fast) var(--ease)}
 a.contact__val:hover{color:var(--link)}
 
-.form{padding:36px;border-radius:6px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line)}
-.form__label{display:block;margin-bottom:12px;color:var(--muted)}
-.form__seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;font-size:15px}
-.form__seg .links__tab{justify-content:center;padding-block:10px;text-decoration:none}
-.form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+/* The form is built like "Find me on": a 4px card whose first row is the tab strip, then the fields. */
+.form{padding:4px;border-radius:6px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line)}
+.form__label{display:block;margin-bottom:8px;color:var(--muted)}
+.form__seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;font-family:var(--font-mono);font-size:11px;line-height:1.5}
+.form__seg .links__tab{justify-content:center;padding-block:6px;text-decoration:none}
+.form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .form__field{display:block}
-.form__msg{margin-top:30px}
-.input{display:block;width:100%;padding:13px 15px;border:0;border-radius:4px;background:rgb(0 0 0/.25);box-shadow:inset 0 0 0 1px var(--line);color:var(--white);font:inherit;font-size:17px;line-height:1.5;transition:box-shadow var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+/* 16px text: anything smaller makes iOS Safari zoom the page on focus */
+.input{display:block;width:100%;padding:9px 12px;border:0;border-radius:4px;background:rgb(0 0 0/.25);box-shadow:inset 0 0 0 1px var(--line);color:var(--white);font:inherit;font-size:16px;line-height:1.5;transition:box-shadow var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
 .input::placeholder{color:rgb(240 234 223/.52)}
 .input:hover{box-shadow:inset 0 0 0 1px rgb(240 234 223/.28)}
 .input:focus{outline:none;box-shadow:inset 0 0 0 1px var(--h)}
-textarea.input{min-height:150px;resize:vertical}
-.form__foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:30px}
-.form__err{margin-top:16px;color:var(--link);font-family:var(--font-mono);font-size:11px;text-transform:uppercase}
-.form__done{padding-block:40px 20px;text-align:center;}
+textarea.input{flex:1;min-height:120px;resize:none}
+.form__foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px}
+.form__err{margin:0;color:var(--link);font-family:var(--font-mono);font-size:11px;text-transform:uppercase}
+.form__done{padding:40px 24px 28px;text-align:center}
 .form__done .t-title{margin-top:18px}
 .form__done p{max-width:340px;margin:16px auto 0}
 .form__done .btn{margin-top:28px}
@@ -259,27 +260,19 @@ textarea.input{min-height:150px;resize:vertical}
   .hero{padding-top:104px}
   .hero__grid{grid-template-columns:minmax(0,1fr)}
   .hero__copy{padding-top:44px}
-  .hero__actions{flex-direction:column;align-items:flex-start;gap:10px}
+  .hero__actions{flex-wrap:wrap;gap:2px}
   .hero__art{justify-self:stretch;width:auto;margin:56px -24px 0;border-radius:0}
-  .glance{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px;margin-top:56px}
-  .featured{padding-block:90px 110px}
   .featured__frame{margin-inline:-24px;border-radius:0}
-  .work{padding-top:110px}
   .head-row{flex-direction:column;align-items:flex-start}
   .head-row__link{margin-bottom:0}
   .row,.row--post{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
   .row__meta{grid-column:1}
   .row__end{text-align:left}
   .row__arrow{grid-column:2;grid-row:1}
-  .work__more{margin-top:80px}
-  .about{padding-block:110px}
   .about__grid{grid-template-columns:minmax(0,1fr);row-gap:44px}
   .about__portrait{max-width:330px}
-  .contact{padding-block:110px}
   .contact__grid{grid-template-columns:minmax(0,1fr);row-gap:56px}
-  .form{padding:20px}
   .form__row{grid-template-columns:minmax(0,1fr)}
-  .form__foot{flex-direction:column;align-items:flex-start}
   .foot__top{grid-template-columns:minmax(0,1fr);row-gap:32px}
   .foot__nav,.foot__social{flex-wrap:wrap;justify-content:flex-start;gap:16px 28px}
   .foot__bottom{flex-direction:column}
@@ -296,13 +289,8 @@ textarea.input{min-height:150px;resize:vertical}
 .phead__label{margin-top:56px}
 .phead__title{margin-top:20px}
 .phead__intro{max-width:620px;margin-top:30px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:72px;padding-top:20px;border-top:1px dotted var(--muted)}
-.facts dt{color:var(--muted)}
-.facts dd{margin-top:10px;color:var(--white)}
-.phead__actions{display:flex;gap:2px;margin-top:44px}
+.phead__actions{display:flex;gap:2px;margin-top:40px}
 .pcover{margin-top:90px;aspect-ratio:1080/600}
-.pcover-wrap{padding-bottom:130px}
-.pbody{padding-block:130px 0}
 .psec{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:60px;padding-block:48px;border-top:1px solid var(--line)}
 .psec:first-child{border-top:1px dotted var(--muted)}
 .psec__label{position:sticky;top:120px;align-self:start;color:var(--muted)}
@@ -314,16 +302,14 @@ textarea.input{min-height:150px;resize:vertical}
 .pgallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:100px}
 .pgallery .field{aspect-ratio:16/10}
 .pgallery figcaption{margin-top:14px;color:var(--muted)}
-.pnext{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:150px;margin-inline:-12px;padding:44px 12px;border-top:1px dotted var(--muted);text-decoration:none;color:var(--white)}
-.pnext__title{margin-top:16px}
-.pend{height:150px}
-/* The slideshow at the top of a case study: one image at a time, thumbnails underneath. The
-   bar along the bottom of the image fills up until the next one; pausing pauses that bar. */
-.pshow{margin-top:90px;outline:none;animation:pshow-in var(--in-wipe) var(--ease-out) both;animation-delay:calc(300ms*var(--k))}
-.pshow__stage{position:relative;aspect-ratio:16/10;overflow:hidden;transition:aspect-ratio .6s var(--ease-inout);border-radius:4px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;user-select:none}
-.pshow__slide{position:absolute;inset:0;opacity:0;transform:scale(1.015);transition:opacity .7s var(--ease-out),transform 1.2s var(--ease-out);pointer-events:none}
-.pshow__slide[data-on]{opacity:1;transform:none}
-.pshow__slide img{object-fit:cover}
+/* The slideshow at the top of a case study: one image at a time in one fixed 16:10 frame, letterboxed
+   on --night when the image has another shape, so nothing around it moves between slides. The bar
+   along the bottom of the image fills up until the next one; pausing pauses that bar. */
+.pshow{margin-top:90px;outline:none}
+.pshow__stage{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:var(--night);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;user-select:none;--w:var(--in-wipe)}
+.pshow__slide{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease-out);pointer-events:none}
+.pshow__slide[data-on]{opacity:1}
+.pshow__slide img{object-fit:contain}
 .pshow__arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:rgb(18 17 16/.72);color:var(--white);cursor:pointer;opacity:0;backdrop-filter:blur(6px);transition:opacity var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
 .pshow__arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pshow__arrow--prev{left:16px}
@@ -344,49 +330,41 @@ textarea.input{min-height:150px;resize:vertical}
 .pshow__fill{display:block;height:100%;background:var(--h);transform-origin:left;animation:pshow-fill linear both}
 .pshow[data-paused] .pshow__fill{animation-play-state:paused}
 @keyframes pshow-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes pshow-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (hover:none){.pshow__arrow{opacity:1;width:40px;height:40px;margin-top:-20px}}
 @media (prefers-reduced-motion:reduce){
-  .pshow,.pshow__slide,.pshow__stage{animation:none;transition:none;transform:none}
+  .pshow__slide{transition:none}
   .pshow__fill{animation:none;transform:scaleX(1)}
 }
 @media (max-width:860px){
   .phead{padding-top:150px}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .phead__actions{flex-wrap:wrap}
   .pcover{margin-inline:-24px;border-radius:0}
-  .pcover-wrap{padding-bottom:80px}
   .pshow{margin-top:60px}
   .pshow__meta{flex-direction:column;gap:8px}
   .pshow__caption{min-height:calc(3lh)}
   .pshow__thumbs{grid-auto-columns:64px}
-  .pbody{padding-top:80px}
   .psec{grid-template-columns:minmax(0,1fr);row-gap:18px}
   .psec__label{position:static}
   .pgallery{grid-template-columns:minmax(0,1fr)}
-  .pnext{flex-direction:column;align-items:flex-start}
-  .pend{height:90px}
 }
 /* =========================================================
    Blog
    ========================================================= */
-.bhead{padding-block:225px 130px}
+.bhead{padding-bottom:var(--sec-s)}
 .bhead__sub{max-width:520px;margin-top:28px}
 .bfeat{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);column-gap:52px;align-items:end;margin-top:84px;text-decoration:none;color:var(--text)}
 .bfeat__plate{aspect-ratio:16/10}
 .bfeat__title{margin-top:18px;transition:color var(--t-fast) var(--ease)}
 .bfeat__text{margin-top:18px;max-width:380px}
 .bfeat__more{display:inline-block;margin-top:26px}
-.blist{padding-block:170px 170px}
+.blist{padding-block:var(--sec)}
 .filters{display:inline-grid;grid-auto-flow:column;gap:2px;margin-top:40px;padding:4px;border-radius:6px;background:var(--deep);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--font-mono);font-size:11px}
 .filters .links__tab{justify-content:center;padding-inline:16px}
 .blist .rows{margin-top:40px}
 .older{display:flex;justify-content:space-between;margin-top:48px}
 @media (max-width:860px){
-  .bhead{padding-block:150px 80px}
   .bfeat{grid-template-columns:minmax(0,1fr);row-gap:24px}
   .bfeat__plate{margin-inline:-24px;border-radius:0}
-  .blist{padding-block:110px}
 }
 /* =========================================================
    Single post
@@ -400,7 +378,7 @@ textarea.input{min-height:150px;resize:vertical}
 .ahead__lede{margin-top:30px}
 .acover{margin-top:80px;aspect-ratio:1080/520}
 .acover-wrap{padding-bottom:120px}
-.abody{padding-block:120px 150px}
+.abody{padding-block:var(--sec-s) var(--sec)}
 .prose{max-width:680px;margin-inline:auto;font-size:18px;line-height:1.75;color:var(--text)}
 .prose > * + *{margin-top:24px}
 .prose h2{margin-top:64px;font-family:var(--font-gothic);font-stretch:80%;font-weight:400;font-size:40px;line-height:1.1;color:var(--white)}
@@ -428,18 +406,16 @@ textarea.input{min-height:150px;resize:vertical}
 .pager a{padding:20px;border-radius:4px;background:var(--wash);text-decoration:none}
 .pager a:last-child{text-align:right}
 .pager .t-lead{margin-top:10px}
-.more{padding-block:150px 170px}
+.more{padding-block:var(--sec)}
 .more .rows{margin-top:40px}
 @media (max-width:860px){
   .ahead{padding-top:150px}
   .acover{margin-inline:-24px;border-radius:0}
   .acover-wrap{padding-bottom:70px}
-  .abody{padding-block:80px 100px}
   .prose{font-size:17px}
   .afoot{flex-direction:column;align-items:flex-start}
   .pager{grid-template-columns:minmax(0,1fr)}
   .pager a:last-child{text-align:left}
-  .more{padding-block:100px 110px}
 }
 
 /* =========================================================
@@ -507,10 +483,6 @@ textarea.input{min-height:150px;resize:vertical}
 .kv li{display:grid;grid-template-columns:132px minmax(0,1fr);justify-content:start}
 .kv li span:last-child{text-align:left}
 
-/* Fact strips under the hero and on project pages: four equal cells with dividers */
-.glance,.facts{gap:0}
-.glance > div,.facts > div{padding-right:24px}
-.glance > div + div,.facts > div + div{padding-left:24px;border-left:1px solid var(--line)}
 
 /* Rows: the dividers and the dotted rule above them now share one width */
 .rows{margin-inline:-12px}
@@ -541,8 +513,6 @@ textarea.input{min-height:150px;resize:vertical}
   .phead,.bhead,.ahead,.notfound{padding-top:120px}
   .about__grid,.contact__grid{grid-template-columns:minmax(0,1fr)}
   .about__portrait{aspect-ratio:4/5}
-  .glance,.facts{row-gap:28px}
-  .glance > div:nth-child(odd),.facts > div:nth-child(odd){padding-left:0;border-left:0}
 }
 @media (max-width:480px){
   .kv li{grid-template-columns:104px minmax(0,1fr)}
@@ -611,31 +581,23 @@ textarea.input{min-height:150px;resize:vertical}
   /* Home hero: eyebrow, the three headline lines, copy, actions, links; the plate opens alongside. */
   .hero__eyebrow{animation:fade .5s var(--ease-out) backwards}
   .hero__title .line>span{animation:line-up var(--in-mask) var(--ease-out) calc((80ms + var(--i,0)*80ms)*var(--k)) backwards}
-  .hero__intro{--ld:380ms}
-  .hero__actions{--ld:450ms}
-  .hero__label{--ld:520ms}
-  .hero .links{--ld:580ms}
+  .hero__intro{--ld:300ms}
+  .hero__actions{--ld:360ms}
+  .hero__label{--ld:400ms}
+  .hero .links{--ld:440ms}
   .hero__intro,.hero__actions,.hero__label,.hero .links{animation:up var(--in-text) var(--ease-out) calc(var(--ld)*var(--k)) backwards}
   .hero__art{--dl:calc(120ms*var(--k))}
 
   /* Inner pages: label, title word by word, intro, then the cover. */
   :is(.phead,.ahead) .back,.phead__label,.ahead__meta,.bhead .wrap>.t-meta,.notfound>.t-meta{animation:fade .5s var(--ease-out) backwards}
   .w>span{animation:line-up var(--in-mask) var(--ease-out) calc((80ms + min(var(--i,0),8)*35ms)*var(--k)) backwards}
-  .phead__intro,.ahead__lede,.bhead__sub,.notfound>p:not(.t-meta){animation:up var(--in-text) var(--ease-out) calc(360ms*var(--k)) backwards}
-  .phead__actions{animation:fade var(--in-text-s) var(--ease-out) calc(700ms*var(--k)) backwards}
-  .pcover,.acover,.bfeat__plate{--dl:calc(300ms*var(--k))}
+  .phead__intro,.ahead__lede,.bhead__sub,.notfound>p:not(.t-meta){animation:up var(--in-text) var(--ease-out) calc(300ms*var(--k)) backwards}
+  .phead__actions{animation:fade var(--in-text-s) var(--ease-out) calc(460ms*var(--k)) backwards}
+  .pcover,.acover,.bfeat__plate,.pshow__stage{--dl:calc(300ms*var(--k))}
   .bfeat>div{animation:up var(--in-text) var(--ease-out) calc(420ms*var(--k)) backwards}
   .notfound .btn{animation:fade var(--in-text-s) var(--ease-out) calc(460ms*var(--k)) backwards}
   /* Article text is simply there: one fade for the whole column, never anything per paragraph. */
   .prose{animation:fade var(--in-text-s) var(--ease-out) calc(300ms*var(--k)) backwards}
-
-  /* Fact strips: the dotted rule draws, then the cells tick in. */
-  .glance{--ld:650ms;--cells:720ms}
-  .facts{--ld:480ms;--cells:560ms}
-  :is(.glance,.facts)>div{animation:up-s var(--in-text-s) var(--ease-out) calc((var(--cells) + var(--i,0)*40ms)*var(--k)) backwards}
-  :is(.glance,.facts)>div:nth-child(2){--i:1}
-  :is(.glance,.facts)>div:nth-child(3){--i:2}
-  :is(.glance,.facts)>div:nth-child(4){--i:3}
 
   /* After a client-side navigation the new page fades in (opacity only: <main> holds a fixed
      reading bar on posts, which a transform here would break) and its head plays at double pace. */
@@ -676,11 +638,10 @@ textarea.input{min-height:150px;resize:vertical}
   /* Dotted rules draw left to right. A border cannot be clipped by itself, so while the script is
      armed the real border goes transparent (same width, no layout change) and an identical rule is
      painted on top by ::after, which can be. Clipped, not scaled, so the dot spacing never stretches. */
-  html[data-rv-on] [data-rv=rule],.glance,.facts{position:relative;border-top-color:transparent}
-  html[data-rv-on] [data-rv=rule]::after,:is(.glance,.facts)::after{content:'';position:absolute;inset:-1px 0 auto;border-top:1px dotted var(--muted);pointer-events:none}
+  html[data-rv-on] [data-rv=rule]{position:relative;border-top-color:transparent}
+  html[data-rv-on] [data-rv=rule]::after{content:'';position:absolute;inset:-1px 0 auto;border-top:1px dotted var(--muted);pointer-events:none}
   html[data-rv-on] [data-rv=rule]:not([data-in])::after{clip-path:inset(0 100% 0 0)}
   [data-rv=rule][data-in]:not([data-now])::after{animation:rule-draw var(--in-rule) var(--ease-out) var(--dl) backwards}
-  :is(.glance,.facts)::after{animation:rule-draw var(--in-rule) var(--ease-out) calc(var(--ld)*var(--k)) backwards}
   /* Only the first case-study section has a dotted rule; the solid hairlines of the others belong to their sections. */
   html[data-rv-on] .psec[data-rv=rule]:not(:first-child){border-top-color:var(--line)}
   html[data-rv-on] .psec[data-rv=rule]:not(:first-child)::after{content:none}
@@ -698,23 +659,23 @@ textarea.input{min-height:150px;resize:vertical}
    the other on an exit curve, so it passes through instead of rewinding.
    --------------------------------------------------------- */
 @media (hover:hover){
-  :is(.row,.pnext,.pager a,.tags a,.links__link,.t-link,.item,.bfeat,.back,.nav__link,.foot__nav a,.foot__social a,a.contact__val):hover{--on:1;--from:left;--from-rev:right;--curve:var(--ease-out)}
+  :is(.row,.pager a,.tags a,.links__link,.t-link,.item,.bfeat,.back,.nav__link,.foot__nav a,.foot__social a,a.contact__val):hover{--on:1;--from:left;--from-rev:right;--curve:var(--ease-out)}
 }
-:is(.row,.pnext,.pager a,.tags a,.links__link,.t-link,.item,.bfeat,.back,.nav__link,.foot__nav a,.foot__social a,a.contact__val):focus-visible,
-:is(.row,.pnext,.pager a,.tags a,.links__link):active,
+:is(.row,.pager a,.tags a,.links__link,.t-link,.item,.bfeat,.back,.nav__link,.foot__nav a,.foot__social a,a.contact__val):focus-visible,
+:is(.row,.pager a,.tags a,.links__link):active,
 .nav__link:is([data-current],[aria-current=page]){--on:1;--from:left;--from-rev:right;--curve:var(--ease-out)}
 /* Press jumps the fill to full. On touch it is the only state there is, so it gets long enough to be seen before the page changes. */
-:is(.row,.pnext,.pager a,.tags a):active{--wipe-in:var(--t-press)}
-@media (hover:none){:is(.row,.pnext,.pager a,.tags a):active{--wipe-in:.16s}}
+:is(.row,.pager a,.tags a):active{--wipe-in:var(--t-press)}
+@media (hover:none){:is(.row,.pager a,.tags a):active{--wipe-in:.16s}}
 
 /* Fills (::before, behind the text) and lines (::after) share one mechanism. */
-.row,.pnext,.pager a,.tags a,.links__open{position:relative;isolation:isolate}
+.row,.pager a,.tags a,.links__open{position:relative;isolation:isolate}
 .pager a,.tags a,.links__open{overflow:hidden} /* keeps the fill inside the box's own radius */
 .tags a,.links__link{--wipe-in:var(--t-mid);--wipe-out:var(--t-fast)}
 .foot__nav a,.foot__social a,a.contact__val{position:relative}
-:is(.row,.pnext,.pager a,.tags a,.links__open)::before,
+:is(.row,.pager a,.tags a,.links__open)::before,
 :is(.nav__link,.foot__nav a,.foot__social a,a.contact__val)::after{content:'';position:absolute;pointer-events:none;background:var(--h);transform:scaleX(var(--on,0));transform-origin:var(--from,right);transition:transform calc(var(--wipe-out) + var(--on,0)*(var(--wipe-in) - var(--wipe-out))) var(--curve,var(--ease-exit))}
-:is(.row,.pnext,.pager a,.tags a,.links__open)::before{inset:0;z-index:-1}
+:is(.row,.pager a,.tags a,.links__open)::before{inset:0;z-index:-1}
 a.row::before{bottom:-1px} /* covers the row's own hairline, as the old background did */
 .pager a:first-child::before{transform-origin:var(--from-rev,left)} /* "Previous" fills from the right */
 :is(.nav__link,.foot__nav a,.foot__social a,a.contact__val)::after{left:0;right:0;height:1px}
@@ -722,16 +683,15 @@ a.row::before{bottom:-1px} /* covers the row's own hairline, as the old backgrou
 .nav__link::after{bottom:8px}
 :is(.foot__nav a,.foot__social a)::after{bottom:-4px}
 a.contact__val::after{bottom:2px}
-:is(.row,.pnext,.pager a):focus-visible{outline-color:var(--white)}
+:is(.row,.pager a):focus-visible{outline-color:var(--white)}
 
-/* Rows, next project, pager, tags: the text inverts as the edge of the fill passes it (delays on the way in only). */
-.row__title{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--white));transform:translateX(calc(var(--on,0)*var(--d-title)));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*40ms),transform calc(var(--wipe-out) + var(--on,0)*(var(--wipe-in) - var(--wipe-out))) var(--ease-out)}
+/* Rows, pager, tags: the text inverts as the edge of the fill passes it (delays on the way in only). */
+.row__title{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--white));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*40ms)}
 .row__meta{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--muted));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*110ms)}
 .row__end{transition-delay:calc(var(--on,0)*var(--stag)*170ms)}
 .row__arrow{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--link))}
-.pnext__title,.pager a .t-lead{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--white));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*40ms)}
-.pnext .t-meta,.pager a .t-meta{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--muted));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*40ms)}
-.pnext .t-ui{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--white));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*170ms)}
+.pager a .t-lead{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--white));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*40ms)}
+.pager a .t-meta{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--muted));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*40ms)}
 .tags a{color:color-mix(in srgb,var(--on-h) calc(var(--on,0)*100%),var(--white));transition:color var(--t-fast) var(--ease) calc(var(--on,0)*var(--stag)*60ms)}
 
 /* Arrows: one rule for every arrow glyph. It travels 4px the way it points, inside its link's box; nothing else moves. */
@@ -925,14 +885,14 @@ form:has([aria-busy='true']) .input{opacity:.6}
    fills, lines, the tab block and the nav bar become instant state changes; --t-fast stays, so
    colours still fade. */
 @media (prefers-reduced-motion:reduce){
-  .page{--t-press:0s;--t-mid:0s;--t-slow:0s;--t-image:0s;--d-glyph:0px;--d-title:0px;--rise:0px;--rise-s:0px;--img-scale:1;--stag:0}
+  .page{--t-press:0s;--t-mid:0s;--t-slow:0s;--t-image:0s;--d-glyph:0px;--rise:0px;--rise-s:0px;--img-scale:1;--stag:0}
   /* The light does not travel: the whole ring shows instead. */
   .btn::before{animation:none;background:var(--btn-light)}
   .btn:is(:hover,:focus-visible):not([disabled])::before,.btn[aria-busy='true']::before{opacity:.7}
   .nav__panel[data-open] a{transition-duration:var(--t-fast)}
   /* The two fills with their own clocks, and the touch press, collapse too. */
   .tags a,.links__link{--wipe-out:0s}
-  :is(.row,.pnext,.pager a,.tags a):active{--wipe-in:0s}
+  :is(.row,.pager a,.tags a):active{--wipe-in:0s}
 }
 /* Paper has no scroll position: everything is simply there. */
 @media print{
@@ -946,3 +906,90 @@ form:has([aria-busy='true']) .input{opacity:.6}
 
 /* Website screenshots are cropped from the top, so the site header stays in view */
 .featured__frame .field__shot,.pcover .field__shot{object-position:top center}
+
+/* =========================================================
+   Polish pass: one spacing scale, icons, cards, rows, about,
+   contact, case-study facts, next project, type-on.
+   ========================================================= */
+.featured{padding-block:var(--sec-s) var(--sec)}
+.work{padding-top:var(--sec)}
+.work__more{margin-top:var(--sec-s)}
+.about,.contact{padding-block:var(--sec)}
+.pcover-wrap{padding-bottom:var(--sec-s)}
+.pbody{padding-top:var(--sec-s)}
+.pnav{margin-top:var(--sec-s)}
+.pend{height:var(--sec-s)}
+
+/* Icons: monochrome, their colour comes from the text around them */
+.icon{flex:none;display:block}
+.featured__label,.phead__label{display:flex;align-items:center;gap:8px}
+
+/* Work cards: every summary takes exactly three lines; the rest is behind "View project" */
+.item__text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;min-height:3lh}
+
+/* Rows: one line each on desktop; the longest stack line is about 239px, so the column gets room */
+@media (min-width:861px){
+  .work .row{grid-template-columns:minmax(0,1fr) 264px 70px 16px}
+  .row__stack{white-space:nowrap}
+}
+.pnav .row--next{grid-template-columns:140px minmax(0,1fr) auto 16px}
+.row--next .row__end{text-align:right;white-space:nowrap}
+@media (max-width:860px){
+  :is(.work,.pnav) .row{grid-template-columns:minmax(0,1fr) auto 16px;gap:2px 16px}
+  :is(.work,.pnav) .row__title{grid-column:1/3;grid-row:1}
+  :is(.work,.pnav) .row__meta{grid-column:1;grid-row:2}
+  :is(.work,.pnav) .row__end{grid-column:2;grid-row:2;text-align:right}
+  :is(.work,.pnav) .row__arrow{grid-column:3;grid-row:1}
+  /* Next project: the label stays above what it labels */
+  .row--next>.row__meta:first-child{grid-column:1/3;grid-row:1}
+  .row--next .row__title{grid-row:2}
+  .row--next .row__end{grid-row:3;grid-column:1/3;text-align:left}
+  .row--next .row__arrow{grid-row:2}
+}
+
+/* About: the photo is as tall as the text column, like the hero */
+@media (min-width:861px){
+  .about__grid{align-items:stretch}
+  .about__portrait{aspect-ratio:auto;min-height:360px}
+}
+
+/* Contact: both columns end on one line; the card is built like "Find me on" */
+@media (min-width:861px){.contact__grid{align-items:stretch}}
+.contact__form{display:flex;flex-direction:column}
+.contact__label{display:block;margin-bottom:16px;color:var(--muted)}
+.contact__avail{margin-top:20px;color:var(--muted)}
+.form{display:flex;flex:1;flex-direction:column}
+.form>form{display:flex;flex:1;flex-direction:column}
+@media (pointer:coarse){.form__seg .links__tab{padding-block:13px}} /* the hero tabs' touch target */
+.form__body{display:flex;flex:1;flex-direction:column;gap:20px;padding:20px}
+.form__msg{display:flex;flex:1;flex-direction:column}
+.form__foot .btn{margin-left:auto}
+.contact__email{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:4px 16px}
+.contact__copy{min-width:calc(10ch + .2em);padding:0;border:0;background:none;color:var(--link);text-align:left;cursor:pointer;transition:color var(--t-fast) var(--ease)}
+.contact__copy:hover,.contact__copy:focus-visible{color:var(--white)}
+.contact__copy .caret{height:1em;vertical-align:-.15em}
+@media (max-width:860px){.form__body{padding:16px}}
+
+/* Case study: role · year · status on one line, the stack on its own line, under the intro */
+.pmeta{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:32px;font-size:15px;line-height:1.4;color:var(--white)}
+.pmeta li{display:inline-flex;align-items:center;gap:8px}
+.pmeta li:last-child{flex-basis:100%}
+.pmeta .icon{color:var(--muted)}
+@media (max-width:860px){.pmeta{flex-direction:column;gap:8px}}
+
+/* Type-on (type.tsx): mono text uncovered one character per step, the caret riding its edge,
+   two blinks, then gone. Clip-path and translate only; the text box never changes. */
+@keyframes type-on{from{clip-path:inset(-.3em 100% -.3em 0)}to{clip-path:inset(-.3em 0 -.3em 0)}}
+@keyframes caret-run{from{translate:0}to{translate:calc(var(--n)*var(--adv))}}
+.type{--adv:1ch;--type-d:calc(var(--n)*22ms);--type-at:calc(var(--td,0ms)*var(--k,1));position:relative;display:inline-block;white-space:nowrap}
+.t-meta .type{--adv:calc(1ch + .02em)} /* .t-meta letter-spacing */
+.type__t{display:inline-block;text-decoration:inherit;text-underline-offset:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .type__t{animation:type-on var(--type-d) steps(var(--n),end) var(--type-at) backwards}
+  .type::after{content:'';position:absolute;left:0;top:50%;width:.55em;height:1.05em;margin-top:-.55em;background:var(--h);pointer-events:none;
+    animation:caret-run var(--type-d) steps(var(--n),end) var(--type-at) both,
+              blink 1s steps(1) calc(var(--type-at) + var(--type-d)) 2,
+              fade-out var(--t-mid) var(--ease) calc(var(--type-at) + var(--type-d) + 2s) forwards}
+  .pmeta{animation:up var(--in-text) var(--ease-out) calc(380ms*var(--k)) backwards}
+  .pshow__meta,.pshow__thumbs{animation:fade var(--in-text-s) var(--ease-out) calc(600ms*var(--k)) backwards}
+}

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type ShowcaseSlide = { src: string; alt: string; caption?: string; size: { width: number; height: number } };
+export type ShowcaseSlide = { src: string; alt: string; caption?: string };
 
 type Props = {
   slides: ShowcaseSlide[];
@@ -17,20 +17,28 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const isAnimated = (src: string) => /\.(gif|webp)$/.test(src);
 
 /**
- * The image slideshow at the top of a case study. It advances on its own while nobody is
- * interacting with it; the bar along the bottom of the image shows when the next one comes.
- * The timer is a CSS animation, so pausing is just pausing that animation, and under
- * reduced motion the animation is off and the slides only change by hand.
+ * The image slideshow at the top of a case study. Every slide sits in one fixed 16:10 frame
+ * (letterboxed when it has another shape), so nothing around it moves when the slide changes.
+ * It advances on its own for one lap, then rests on the first image; any manual input stops it
+ * for good. The bar along the bottom shows when the next one comes. The timer is a CSS
+ * animation, so pausing is just pausing that animation, and under reduced motion the animation
+ * is off and the slides only change by hand.
  */
 export function Showcase({ slides, label, labels, seconds = 6 }: Props) {
   const [index, setIndex] = useState(0);
   const [hold, setHold] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [auto, setAuto] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const start = useRef<number | null>(null);
   const total = slides.length;
 
   const go = useCallback((to: number) => setIndex(((to % total) + total) % total), [total]);
+  /** A slide chosen by hand: the automatic advance stops for good. */
+  const pickSlide = (to: number) => {
+    setAuto(false);
+    go(to);
+  };
 
   // Stop the clock while the tab is in the background or the slideshow is off screen.
   useEffect(() => {
@@ -61,21 +69,20 @@ export function Showcase({ slides, label, labels, seconds = 6 }: Props) {
       onFocus={() => setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHold(false)}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") go(index + 1);
-        else if (e.key === "ArrowLeft") go(index - 1);
+        if (e.key === "ArrowRight") pickSlide(index + 1);
+        else if (e.key === "ArrowLeft") pickSlide(index - 1);
         else return;
         e.preventDefault();
       }}
     >
       <div
-        className="pshow__stage"
-        style={{ aspectRatio: `${slide.size.width} / ${slide.size.height}` }}
+        className="pshow__stage rv-load"
         onPointerDown={(e) => (start.current = e.clientX)}
         onPointerUp={(e) => {
           if (start.current === null) return;
           const dx = e.clientX - start.current;
           start.current = null;
-          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+          if (Math.abs(dx) > 40) pickSlide(index + (dx < 0 ? 1 : -1));
         }}
       >
         {slides.map((s, i) => (
@@ -102,18 +109,25 @@ export function Showcase({ slides, label, labels, seconds = 6 }: Props) {
         ))}
         {total > 1 && (
           <>
-            <span className="pshow__progress" aria-hidden="true">
-              <span
-                key={index}
-                className="pshow__fill"
-                style={{ animationDuration: `${seconds}s` }}
-                onAnimationEnd={() => go(index + 1)}
-              />
-            </span>
-            <button type="button" className="pshow__arrow pshow__arrow--prev" aria-label={labels.previous} onClick={() => go(index - 1)}>
+            {auto && (
+              <span className="pshow__progress" aria-hidden="true">
+                <span
+                  key={index}
+                  className="pshow__fill"
+                  style={{ animationDuration: `${seconds}s` }}
+                  onAnimationEnd={() => {
+                    if (index + 1 >= total) {
+                      setAuto(false);
+                      go(0);
+                    } else go(index + 1);
+                  }}
+                />
+              </span>
+            )}
+            <button type="button" className="pshow__arrow pshow__arrow--prev" aria-label={labels.previous} onClick={() => pickSlide(index - 1)}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
             </button>
-            <button type="button" className="pshow__arrow pshow__arrow--next" aria-label={labels.next} onClick={() => go(index + 1)}>
+            <button type="button" className="pshow__arrow pshow__arrow--next" aria-label={labels.next} onClick={() => pickSlide(index + 1)}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
             </button>
           </>
@@ -140,7 +154,7 @@ export function Showcase({ slides, label, labels, seconds = 6 }: Props) {
               className="pshow__thumb"
               aria-label={fill(i + 1)}
               aria-current={i === index ? "true" : undefined}
-              onClick={() => go(i)}
+              onClick={() => pickSlide(i)}
             >
               <Image src={s.src} alt="" fill sizes="160px" unoptimized={isAnimated(s.src)} />
             </button>
