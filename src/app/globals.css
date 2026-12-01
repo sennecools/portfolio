@@ -1007,3 +1007,6 @@ form:has([aria-busy='true']) .input{opacity:.6}
 .cvd__close:hover{color:var(--h)}
 .cvd__frame{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:600px){.cvd__actions a:last-of-type{display:none}}
+
+/* A small label over a screenshot, e.g. "test data": bottom left, clear of the app's own header, above the slideshow controls */
+.shot-note{position:absolute;bottom:14px;left:12px;z-index:3;padding:5px 8px;border-radius:3px;background:rgb(12 11 10/.82);color:var(--white);font-size:10px;pointer-events:none}

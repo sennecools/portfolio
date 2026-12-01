@@ -21,6 +21,7 @@ export const project: ProjectSource = {
   stack: "Next.js · TypeScript · PostgreSQL · Prisma",
   placement: "featured",
   links: [],
+  testData: true,
   cover: shot("dashboard"),
   coverCaption: { en: "The dashboard: what needs attention today and what is planned.", nl: "Het overzicht: wat vandaag aandacht vraagt en wat er gepland staat." },
   coverAlt: {

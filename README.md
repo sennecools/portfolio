@@ -57,7 +57,8 @@ as `{ en: "…", nl: "…" }`; a plain string reads the same in every language (
   stack line (the set is in `src/components/icon.tsx`). Card summaries stay at or under 105 characters in
   every language, so the three cards end on the same line; a test checks it. Leave `challenges` empty
   unless the problem is one a reader would follow, and leave `stackRows` out unless a stack choice needs
-  explaining: the stack line already lists the technology.
+  explaining: the stack line already lists the technology. Set `testData: true` when the screenshots show made-up data:
+  a small "test data, no real people" label then sits on the images.
 - **Blog posts** — one `.mdx` file per post in `src/content/posts`. The file name is the URL. The blog is
   switched off for now (`blog: false` in `src/content/site.ts`): its pages answer 404 and the nav shows a CV
   link in its place. Set it to `true` to bring it back.

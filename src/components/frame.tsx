@@ -17,6 +17,8 @@ type FrameProps = {
    * page-head entrance (pure CSS, for frames above the fold), "none" when a parent drives it.
    */
   reveal?: "scroll" | "load" | "none";
+  /** A small label over the image, e.g. that a screenshot shows test data. */
+  note?: string;
 };
 
 /** An image slot. Falls back to the design's placeholder until `src` is set. */
@@ -30,6 +32,7 @@ export function Frame({
   priority,
   as: Tag = "figure",
   reveal = "scroll",
+  note,
 }: FrameProps) {
   const cls = [variant, className, reveal === "load" && "rv-load"].filter(Boolean).join(" ");
   const arrive = reveal === "scroll" ? rv("wipe") : {};
@@ -48,6 +51,7 @@ export function Frame({
           // Animations (GIF, and animated WebP in the galleries) are served as they are.
           unoptimized={/\.(gif|webp)$/.test(src)}
         />
+        {note && <span className="t-meta shot-note">{note}</span>}
       </Tag>
     );
   }

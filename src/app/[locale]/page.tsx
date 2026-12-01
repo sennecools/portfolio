@@ -93,6 +93,7 @@ export default async function HomePage({ params }: Props) {
                 src={featured.cover}
                 alt={featured.coverAlt}
                 label={`${featured.title} — ${t.project.screenshot}`}
+                note={featured.testData ? t.project.testData : undefined}
               />
               <div className="featured__body" {...rv("rule")}>
                 <div>

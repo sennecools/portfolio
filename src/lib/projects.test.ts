@@ -17,6 +17,7 @@ function project(overrides: Partial<Project> = {}): Project {
     stack: "Rust · CLI",
     placement: "index",
     links: [{ label: "Source", href: "https://github.com/example/example" }],
+    testData: false,
     context: [],
     built: [],
     stackRows: [],

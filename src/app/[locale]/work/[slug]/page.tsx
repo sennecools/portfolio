@@ -112,6 +112,7 @@ export default async function ProjectPage({ params }: Props) {
                 slides={slides}
                 label={`${project.title} — ${t.project.gallery}`}
                 labels={{ previous: t.project.previous, next: t.project.next, slide: t.project.slide }}
+                note={project.testData ? t.project.testData : undefined}
               />
             ) : (
               <Frame
@@ -122,6 +123,7 @@ export default async function ProjectPage({ params }: Props) {
                 label={`${project.title} — ${project.kind}`}
                 priority
                 reveal="load"
+                note={project.testData ? t.project.testData : undefined}
               />
             )}
           </div>

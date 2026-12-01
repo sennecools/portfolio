@@ -11,6 +11,8 @@ type Props = {
   labels: { previous: string; next: string; slide: string };
   /** Seconds each slide stays before the next one. */
   seconds?: number;
+  /** A small label over every slide, e.g. that the screenshots show test data. */
+  note?: string;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -24,7 +26,7 @@ const isAnimated = (src: string) => /\.(gif|webp)$/.test(src);
  * animation, so pausing is just pausing that animation, and under reduced motion the animation
  * is off and the slides only change by hand.
  */
-export function Showcase({ slides, label, labels, seconds = 6 }: Props) {
+export function Showcase({ slides, label, labels, seconds = 6, note }: Props) {
   const [index, setIndex] = useState(0);
   const [hold, setHold] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -85,6 +87,7 @@ export function Showcase({ slides, label, labels, seconds = 6 }: Props) {
           if (Math.abs(dx) > 40) pickSlide(index + (dx < 0 ? 1 : -1));
         }}
       >
+        {note && <span className="t-meta shot-note">{note}</span>}
         {slides.map((s, i) => (
           <div
             key={s.src}

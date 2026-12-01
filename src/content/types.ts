@@ -51,6 +51,8 @@ export type ProjectSource = {
   coverAlt?: Localized<string>;
   /** Short line under the cover in the slideshow; one or two lines at most. */
   coverCaption?: Localized<string>;
+  /** The screenshots show made-up test data, not real people: a small label on the images says so. */
+  testData?: boolean;
   context: Localized<string[]>;
   built: Localized<string[]>;
   /** Only for a stack choice worth explaining; the stack line already lists the technology. */
@@ -83,6 +85,7 @@ export type Project = {
   cover?: string;
   coverAlt?: string;
   coverCaption?: string;
+  testData: boolean;
   context: string[];
   built: string[];
   stackRows: { label: string; value: string }[];

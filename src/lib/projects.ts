@@ -23,6 +23,7 @@ export function localizeProject(p: ProjectSource, locale: Locale): Project {
     cover: p.cover,
     coverAlt: p.coverAlt?.[locale],
     coverCaption: p.coverCaption?.[locale],
+    testData: p.testData ?? false,
     context: p.context[locale],
     built: p.built[locale],
     stackRows: (p.stackRows ?? []).map((r) => ({ label: pick(r.label, locale), value: pick(r.value, locale) })),
