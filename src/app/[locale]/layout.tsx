@@ -40,6 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: ogLocales[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocales[l]),
     },
+    // Shared links show the large image (opengraph-image.tsx) instead of a small thumbnail.
+    twitter: { card: "summary_large_image" },
     alternates: alternates(locale, "/"),
   };
 }

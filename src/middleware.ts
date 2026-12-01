@@ -24,7 +24,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next's own files, API routes and files with an extension
-  // (images, the RSS feed, the sitemap), which are not pages.
-  matcher: ["/((?!_next/|api/|.*\\..*).*)"],
+  // Everything except Next's own files, API routes, the generated iOS icon (no extension) and files
+  // with an extension (images, the RSS feed, the sitemap), which are not pages.
+  matcher: ["/((?!_next/|api/|apple-icon|.*\\..*).*)"],
 };

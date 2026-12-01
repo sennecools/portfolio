@@ -24,7 +24,8 @@ export function CvDialog({ labels }: { labels: Labels }) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as Element | null)?.closest?.("a[href]");
       const href = link?.getAttribute("href");
-      if (!href || !CV_FILES.has(href)) return;
+      // The dialog's own Download and Open in new tab links point at the same file: let those through.
+      if (!href || !CV_FILES.has(href) || link?.closest(".cvd")) return;
       e.preventDefault();
       setSrc(href);
       dialog.current?.showModal();
